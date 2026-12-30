@@ -129,7 +129,7 @@ const flight = {
 /* The touchpad to try. It plays by itself until somebody uses it */
 const demo = {
     screen: $('.cinema'), pointer: $('.pointer'), pad: $('.pad'), app: $('.pad-app'), query: $('.query'), typed: $('.pad-typing .line'),
-    x: .3, y: .74, trail: [], finger: null, films: ['mountains at night', 'mountains at noon'], film: 0,
+    x: .3, y: .74, trail: [], finger: null, films: ['mountains at night', 'mountains at noon'], film: 0, cover: $('.cover'),
 
     start() {
         this.canvas = $('canvas', this.pad);
@@ -166,6 +166,14 @@ const demo = {
             if (step) this.move(this.x + step[0], this.y + step[1]);
             else this.click();
         });
+        const picture = $('.scene', this.screen).cloneNode(true);
+        $('defs', picture).remove(); // the colors of the first one are used
+        this.cover.append(picture);
+        for (const button of $$('[data-mode], [data-do]', this.app)) button.addEventListener('click', _ => {
+            this.takeOver();
+            if (button.dataset.mode) this.setMode(button.dataset.mode);
+            else this.press(button);
+        });
         this.move(this.x, this.y);
         if (!isCalm) this.play();
     },
@@ -178,6 +186,31 @@ const demo = {
     move(x, y) {
         [this.x, this.y] = [clamp(x, 0, .985), clamp(y, 0, .97)];
         this.pointer.style.transform = `translate(${this.x * this.screen.clientWidth}px, ${this.y * this.screen.clientHeight}px)`;
+    },
+
+    // Mouse or media, like in the app
+    setMode(mode) {
+        this.stopTyping();
+        this.app.classList.toggle('is-media', mode === 'media');
+        for (const button of $$('[data-mode]', this.app)) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    },
+
+    press(button) {
+        button.classList.add('pressed');
+        setTimeout(() => button.classList.remove('pressed'), 180);
+        if (button.dataset.do === 'toggle') this.togglePlay();
+        else this.showFilm();
+    },
+
+    togglePlay() {
+        for (const element of [this.screen, this.app]) element.classList.toggle('playing');
+    },
+
+    // There are two of them
+    showFilm() {
+        for (const element of [this.screen, this.cover]) element.classList.toggle('night', this.film === 0);
+        $('.film-title').textContent = this.films[this.film].replace('m', 'M');
+        this.film = 1 - this.film;
     },
 
     touch(x, y) {
@@ -201,7 +234,7 @@ const demo = {
         if (!this.isOver(play)) return;
         play.classList.add('pressed');
         setTimeout(() => play.classList.remove('pressed'), 180);
-        this.screen.classList.toggle('playing');
+        this.togglePlay();
     },
 
     async type() {
@@ -222,8 +255,7 @@ const demo = {
         }
         await sleep(500);
         if (this.isTyping !== token) return;
-        this.screen.classList.toggle('night', this.film === 0);
-        this.film = 1 - this.film;
+        this.showFilm();
         this.stopTyping();
     },
 
@@ -259,8 +291,21 @@ const demo = {
         const ways = [[.49, .55, 1300], [.36, .16, 1200], [.7, .8, 1100], [.5, .56, 1200]];
         for (let i = 0; ; i = (i + 1) % ways.length) {
             await sleep(1100);
-            if (!this.isBusy()) await this.glide(...ways[i]);
-            else this.finger = Date.now() - (this.used || 0) < 9000 ? this.finger : null;
+            if (this.isBusy()) this.finger = Date.now() - (this.used || 0) < 9000 ? this.finger : null;
+            else {
+                if (this.app.classList.contains('is-media')) this.setMode('mouse');
+                await this.glide(...ways[i]);
+            }
+            if (i === ways.length - 1) await this.playMedia();
+        }
+    },
+
+    async playMedia() {
+        const [toggle, next] = [$('[data-do=toggle]', this.app), $$('[data-do=skip]', this.app)[1]];
+        for (const [wait, act] of [[1200, () => this.setMode('media')], [1500, () => this.press(toggle)], [1700, () => this.press(next)], [1900, () => this.press(toggle)], [1200, () => {}]]) {
+            await sleep(wait);
+            if (this.isBusy()) return;
+            act();
         }
     },
 
@@ -304,7 +349,7 @@ function openLink() {
     $('.link-code', dialog).textContent = isKey ? `${key.slice(0, 3)} ${key.slice(3)}` : room.toUpperCase();
     const isAndroid = /Android/.test(navigator.userAgent);
     $('.link-text', dialog).textContent = isAndroid ? 'Open Warp and confirm it there.'
-        : `Open Warp, choose “${isKey ? 'Pair a device' : 'Open a room'}” and enter this code.`;
+        : `Open Warp, choose “${isKey ? 'Pair a device' : 'Room'}” in the settings and enter this code.`;
     if (isAndroid) {
         const button = $('.link-open', dialog), back = encodeURIComponent(`${location.origin}${location.pathname}#download`);
         button.hidden = false;
