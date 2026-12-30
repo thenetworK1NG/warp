@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Warp: files, mouse and keyboard between your phone and PC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Send photos, videos and files straight between your phone and your PC, and use your phone as a wireless mouse and keyboard. Free for Windows and Android.">
+    <meta name="theme-color" content="#111729">
+    <meta property="og:title" content="Warp">
+    <meta property="og:description" content="Files, mouse and keyboard between your phone and your PC. Free for Windows and Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thenetwork1ng.github.io/warp/">
+    <meta property="og:image" content="https://thenetwork1ng.github.io/warp/images/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/icon-96.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preload" href="fonts/OpenSans_Condensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="fonts/OpenSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+    <symbol id="logo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4 6v8.500a4 4 0 0 0 8 0V11v3.500a4 4 0 0 0 8 0V6"/><circle fill="currentColor" cx="4" cy="5.200" r="3"/><circle fill="currentColor" cx="20" cy="5.200" r="3"/></symbol>
+    <symbol id="crown" viewBox="0 0 24 24"><path fill="currentColor" d="M2.200 6.600 7.400 11 12 3.600l4.600 7.400 5.200-4.400-2 13.400H4.200z"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M12 16.500V20M8.500 20h7"/></g></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.300h2"/></g></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="6"/><path d="M12 6.500V10"/></g></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6"/><path d="m15.200 15.200 5 5"/></g></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="3"/><path d="M6.500 9.500h.01M10.200 9.500h.01M13.800 9.500h.01M17.500 9.500h.01M8.500 14.500h7"/></g></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path fill="#fff" stroke="#111729" stroke-width="1.500" stroke-linejoin="round" d="M5 2.500v17l4.600-4.200 2.900 6.500 3-1.300-2.900-6.400 6.200-.5z"/></symbol>
+    <symbol id="beach" viewBox="0 0 80 60" preserveAspectRatio="xMidYMid slice"><path fill="#ffc98a" d="M0 0h80v60H0z"/><path fill="#ff9d6b" d="M0 18h80v20H0z"/><circle cx="54" cy="27" r="9" fill="#fff0c4"/><path fill="#1f7f8f" d="M0 34h80v26H0z"/><path fill="#58b7b4" d="M0 42q20-6 40 0t40 0v18H0z"/><path fill="#f6dfb0" d="M0 53q24-7 80 3v4H0z"/></symbol>
+</svg>
+
+<canvas id="thread" aria-hidden="true"></canvas>
+
+<header class="top">
+    <a class="brand" href="#start"><svg><use href="#logo"/></svg>Warp</a>
+    <nav aria-label="Page">
+        <a href="#mouse-and-keyboard">Mouse and keyboard</a>
+        <a href="#every-day">Every day</a>
+        <a href="#questions">Questions</a>
+    </nav>
+    <a class="button small" href="#download">Download</a>
+</header>
+
+<main>
+    <section id="start" class="dark hero">
+        <div class="wrap">
+            <div class="hero-text">
+                <h1>On your PC before you find the cable.</h1>
+                <p class="lead">Warp sends photos, videos and files straight between your phone and your PC. And when the mouse is out of reach, your phone becomes one.</p>
+                <div class="get">
+                    <a class="button" data-for="windows" href="downloads/Warp-Setup.exe" download><svg><use href="#pc"/></svg>Get Warp for Windows</a>
+                    <a class="button quiet" data-for="android" href="downloads/Warp.apk" download><svg><use href="#phone"/></svg>Get Warp for Android</a>
+                </div>
+                <p class="note">Free. No account, no cable, no ads.</p>
+            </div>
+            <div class="stage" role="img" aria-label="A photo flies from a phone to a PC, then a document flies back">
+                <div class="monitor">
+                    <div class="screen">
+                        <div class="edge-tab"><svg><use href="#logo"/></svg></div>
+                        <div class="popup">
+                            <div class="thumb"><svg><use href="#beach"/></svg></div>
+                            <div><b>beach.jpg</b><span>From Swift Heron</span></div>
+                        </div>
+                        <div class="taskbar"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+                <div class="handset">
+                    <div class="display app">
+                        <div class="push"><svg><use href="#logo"/></svg><div><b>offer.pdf</b><span>Received from Blue Fox</span></div></div>
+                        <div class="app-head"><svg><use href="#logo"/></svg>Warp</div>
+                        <div class="card">
+                            <div class="card-icon"><svg><use href="#pc"/></svg></div>
+                            <div class="card-text"><b>Blue Fox</b><span>Windows PC</span></div>
+                            <div class="percent"></div>
+                            <svg class="trace" aria-hidden="true"><rect pathLength="1"/></svg>
+                        </div>
+                        <div class="dock"><span>This device is called</span><b>Swift Heron</b><em>Visible to paired devices</em></div>
+                    </div>
+                </div>
+                <i data-knot class="knot-hero"></i>
+                <canvas class="stream" aria-hidden="true"></canvas>
+                <div class="parcel" aria-hidden="true"><svg><use href="#beach"/></svg><b>PDF</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mouse-and-keyboard" class="dark control">
+        <i data-knot class="knot-right knot-control"></i>
+        <div class="wrap">
+            <div class="heading">
+                <h2>Your phone is now the mouse.</h2>
+                <p class="lead">From the couch, the bed or the far end of the meeting table. There is nothing to plug in. Try it on this phone:</p>
+            </div>
+            <div class="demo">
+                <div class="monitor">
+                    <div class="screen cinema">
+                        <svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <defs><linearGradient id="day" x2="0" y2="1"><stop stop-color="#ffb27a"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient><linearGradient id="night" x2="0" y2="1"><stop stop-color="#0c1230"/><stop offset="1" stop-color="#3a4a8c"/></linearGradient></defs>
+                            <path class="sky-day" fill="url(#day)" d="M0 0h320v180H0z"/><path class="sky-night" fill="url(#night)" d="M0 0h320v180H0z"/>
+                            <g class="stars" fill="#fff"><circle cx="40" cy="42" r="1"/><circle cx="84" cy="24" r="1.400"/><circle cx="130" cy="50" r=".9"/><circle cx="176" cy="26" r="1.200"/><circle cx="226" cy="44" r="1"/><circle cx="286" cy="30" r="1.400"/><circle cx="262" cy="62" r=".9"/></g>
+                            <circle class="sun" cx="224" cy="78" r="21"/>
+                            <path class="far" d="m0 128 44-40 34 26 46-52 52 50 38-28 46 38 30-20 30 24v54H0z"/><path class="near" d="m0 152 58-34 50 28 62-40 66 42 44-24 40 22v34H0z"/>
+                        </svg>
+                        <div class="search"><svg><use href="#search"/></svg><span class="query"></span></div>
+                        <div class="play" aria-hidden="true"><i></i></div>
+                        <div class="bar"><i></i></div>
+                        <svg class="pointer" aria-hidden="true"><use href="#pointer"/></svg>
+                    </div>
+                    <div class="stand"></div>
+                </div>
+                <div class="handset">
+                    <div class="display pad-app">
+                        <div class="pad-head"><b>Blue Fox</b><span>Connected</span></div>
+                        <div class="pad" tabindex="0" role="application" aria-label="Touchpad to try. Arrow keys move the pointer, Enter clicks"><canvas></canvas><p>Slide here, then tap</p></div>
+                        <div class="pad-keys"><i>Left</i><i><svg><use href="#keyboard"/></svg></i><i>Right</i></div>
+                        <div class="pad-typing"><div class="line"></div><div class="keys"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="facts">
+                <dl>
+                    <div><dt>Slide</dt><dd>moves the pointer</dd></div>
+                    <div><dt>Tap</dt><dd>clicks</dd></div>
+                    <div><dt>Two fingers</dt><dd>scroll, or right-click with a tap</dd></div>
+                    <div><dt>Tap, then hold</dt><dd>drags</dd></div>
+                </dl>
+                <div>
+                    <h3>The keyboard opens by itself</h3>
+                    <p>Click into any text field on the PC and your phone shows its keyboard. Leave the field and it is gone again. Suggestions, swiping and emoji work like in any other app.</p>
+                </div>
+            </div>
+        </div>
+        <i data-knot class="knot-right knot-control-end"></i>
+    </section>
+
+    <section id="every-day" class="light day">
+        <div class="wrap">
+            <div class="day-head"><h2>Made for the small things you do ten times a day.</h2><i data-knot class="knot-day"></i></div>
+            <ol class="moments">
+                <li><h3>Forty photos from the weekend</h3><i data-knot></i><p>Share them to Warp from your gallery. They land in one folder on the PC, and a small popup shows you when they are there.</p></li>
+                <li><h3>A PDF that has to go on your phone</h3><i data-knot></i><p>Drag it to the edge of the screen and drop it on the name of your phone. Done.</p></li>
+                <li><h3>A link, an address, a Wi-Fi password</h3><i data-knot></i><p>Right-click your phone in Warp and write it down. One tap copies it on the other side.</p></li>
+                <li class="paired"><h3>The same two devices, every day</h3><i data-knot></i><p>Pair them once and turn on auto-accept. Files arrive without a question, even while the phone is in your pocket.</p></li>
+                <li class="room"><h3>A friend on another network</h3><i data-knot></i><p>Open a room and tell them the five letters. You see each other, wherever you are.</p><i data-knot class="knot-last"></i></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="light private">
+        <i data-knot class="knot-right knot-private"></i>
+        <div class="wrap">
+            <h2>Your files are nobody else's business.</h2>
+            <div class="columns">
+                <p>Files travel from device to device and are encrypted on the way. They are never stored online. A server only helps your devices find each other.</p>
+                <p>If two networks block the direct way, a relay passes the encrypted data on. It cannot read it.</p>
+                <p>Only phones that you paired and allowed can use the mouse of your PC. One switch in the settings turns that off.</p>
+            </div>
+        </div>
+        <i data-knot class="knot-right knot-private-end"></i>
+    </section>
+
+    <section id="download" class="dark download">
+        <i data-knot class="knot-download"></i>
+        <div class="wrap">
+            <h2>Two downloads and you are set.</h2>
+            <div class="offers">
+                <article>
+                    <h3><svg><use href="#pc"/></svg>Warp for Windows</h3>
+                    <p>Sits quietly next to the clock and is ready when you are.</p>
+                    <a class="button" data-for="windows" href="downloads/Warp-Setup.exe" download>Download for Windows</a>
+                    <p class="note">Version 1.4.0, 14 MB. Windows 10 and 11.</p>
+                    <details><summary>Windows shows a warning?</summary><p>Warp is new, so Windows does not know it yet. Choose “More info”, then “Run anyway”. You only see this once.</p></details>
+                </article>
+                <article>
+                    <h3><svg><use href="#phone"/></svg>Warp for Android</h3>
+                    <p>Stays connected in the background, so nothing gets lost.</p>
+                    <a class="button" data-for="android" href="downloads/Warp.apk" download>Download for Android</a>
+                    <p class="note">Version 1.4.0, 1 MB. Android 10 or newer.</p>
+                    <details><summary>Android does not want to install it?</summary><p>Android asks once whether your browser may install apps. Allow it, go back and open the file again.</p></details>
+                </article>
+            </div>
+            <div class="code"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 104 104"><rect x="0" y="0" width="104" height="104" style="fill:white;shape-rendering:crispEdges;"/><path x="0" y="0" style="fill:#111729;shape-rendering:crispEdges;" d="M5.62,5.62 V8.43 H8.43 V5.62 H5.62 Z M8.43,5.62 V8.43 H11.24 V5.62 H8.43 Z M11.24,5.62 V8.43 H14.05 V5.62 H11.24 Z M14.05,5.62 V8.43 H16.86 V5.62 H14.05 Z M16.86,5.62 V8.43 H19.68 V5.62 H16.86 Z M19.68,5.62 V8.43 H22.49 V5.62 H19.68 Z M22.49,5.62 V8.43 H25.30 V5.62 H22.49 Z M28.11,5.62 V8.43 H30.92 V5.62 H28.11 Z M33.73,5.62 V8.43 H36.54 V5.62 H33.73 Z M36.54,5.62 V8.43 H39.35 V5.62 H36.54 Z M42.16,5.62 V8.43 H44.97 V5.62 H42.16 Z M50.59,5.62 V8.43 H53.41 V5.62 H50.59 Z M56.22,5.62 V8.43 H59.03 V5.62 H56.22 Z M64.65,5.62 V8.43 H67.46 V5.62 H64.65 Z M73.08,5.62 V8.43 H75.89 V5.62 H73.08 Z M78.70,5.62 V8.43 H81.51 V5.62 H78.70 Z M81.51,5.62 V8.43 H84.32 V5.62 H81.51 Z M84.32,5.62 V8.43 H87.14 V5.62 H84.32 Z M87.14,5.62 V8.43 H89.95 V5.62 H87.14 Z M89.95,5.62 V8.43 H92.76 V5.62 H89.95 Z M92.76,5.62 V8.43 H95.57 V5.62 H92.76 Z M95.57,5.62 V8.43 H98.38 V5.62 H95.57 Z M5.62,8.43 V11.24 H8.43 V8.43 H5.62 Z M22.49,8.43 V11.24 H25.30 V8.43 H22.49 Z M30.92,8.43 V11.24 H33.73 V8.43 H30.92 Z M33.73,8.43 V11.24 H36.54 V8.43 H33.73 Z M39.35,8.43 V11.24 H42.16 V8.43 H39.35 Z M42.16,8.43 V11.24 H44.97 V8.43 H42.16 Z M47.78,8.43 V11.24 H50.59 V8.43 H47.78 Z M53.41,8.43 V11.24 H56.22 V8.43 H53.41 Z M64.65,8.43 V11.24 H67.46 V8.43 H64.65 Z M73.08,8.43 V11.24 H75.89 V8.43 H73.08 Z M78.70,8.43 V11.24 H81.51 V8.43 H78.70 Z M95.57,8.43 V11.24 H98.38 V8.43 H95.57 Z M5.62,11.24 V14.05 H8.43 V11.24 H5.62 Z M11.24,11.24 V14.05 H14.05 V11.24 H11.24 Z M14.05,11.24 V14.05 H16.86 V11.24 H14.05 Z M16.86,11.24 V14.05 H19.68 V11.24 H16.86 Z M22.49,11.24 V14.05 H25.30 V11.24 H22.49 Z M33.73,11.24 V14.05 H36.54 V11.24 H33.73 Z M36.54,11.24 V14.05 H39.35 V11.24 H36.54 Z M39.35,11.24 V14.05 H42.16 V11.24 H39.35 Z M42.16,11.24 V14.05 H44.97 V11.24 H42.16 Z M44.97,11.24 V14.05 H47.78 V11.24 H44.97 Z M47.78,11.24 V14.05 H50.59 V11.24 H47.78 Z M53.41,11.24 V14.05 H56.22 V11.24 H53.41 Z M59.03,11.24 V14.05 H61.84 V11.24 H59.03 Z M61.84,11.24 V14.05 H64.65 V11.24 H61.84 Z M64.65,11.24 V14.05 H67.46 V11.24 H64.65 Z M67.46,11.24 V14.05 H70.27 V11.24 H67.46 Z M70.27,11.24 V14.05 H73.08 V11.24 H70.27 Z M78.70,11.24 V14.05 H81.51 V11.24 H78.70 Z M84.32,11.24 V14.05 H87.14 V11.24 H84.32 Z M87.14,11.24 V14.05 H89.95 V11.24 H87.14 Z M89.95,11.24 V14.05 H92.76 V11.24 H89.95 Z M95.57,11.24 V14.05 H98.38 V11.24 H95.57 Z M5.62,14.05 V16.86 H8.43 V14.05 H5.62 Z M11.24,14.05 V16.86 H14.05 V14.05 H11.24 Z M14.05,14.05 V16.86 H16.86 V14.05 H14.05 Z M16.86,14.05 V16.86 H19.68 V14.05 H16.86 Z M22.49,14.05 V16.86 H25.30 V14.05 H22.49 Z M39.35,14.05 V16.86 H42.16 V14.05 H39.35 Z M44.97,14.05 V16.86 H47.78 V14.05 H44.97 Z M47.78,14.05 V16.86 H50.59 V14.05 H47.78 Z M50.59,14.05 V16.86 H53.41 V14.05 H50.59 Z M53.41,14.05 V16.86 H56.22 V14.05 H53.41 Z M59.03,14.05 V16.86 H61.84 V14.05 H59.03 Z M70.27,14.05 V16.86 H73.08 V14.05 H70.27 Z M73.08,14.05 V16.86 H75.89 V14.05 H73.08 Z M78.70,14.05 V16.86 H81.51 V14.05 H78.70 Z M84.32,14.05 V16.86 H87.14 V14.05 H84.32 Z M87.14,14.05 V16.86 H89.95 V14.05 H87.14 Z M89.95,14.05 V16.86 H92.76 V14.05 H89.95 Z M95.57,14.05 V16.86 H98.38 V14.05 H95.57 Z M5.62,16.86 V19.68 H8.43 V16.86 H5.62 Z M11.24,16.86 V19.68 H14.05 V16.86 H11.24 Z M14.05,16.86 V19.68 H16.86 V16.86 H14.05 Z M16.86,16.86 V19.68 H19.68 V16.86 H16.86 Z M22.49,16.86 V19.68 H25.30 V16.86 H22.49 Z M28.11,16.86 V19.68 H30.92 V16.86 H28.11 Z M30.92,16.86 V19.68 H33.73 V16.86 H30.92 Z M44.97,16.86 V19.68 H47.78 V16.86 H44.97 Z M47.78,16.86 V19.68 H50.59 V16.86 H47.78 Z M50.59,16.86 V19.68 H53.41 V16.86 H50.59 Z M56.22,16.86 V19.68 H59.03 V16.86 H56.22 Z M70.27,16.86 V19.68 H73.08 V16.86 H70.27 Z M73.08,16.86 V19.68 H75.89 V16.86 H73.08 Z M78.70,16.86 V19.68 H81.51 V16.86 H78.70 Z M84.32,16.86 V19.68 H87.14 V16.86 H84.32 Z M87.14,16.86 V19.68 H89.95 V16.86 H87.14 Z M89.95,16.86 V19.68 H92.76 V16.86 H89.95 Z M95.57,16.86 V19.68 H98.38 V16.86 H95.57 Z M5.62,19.68 V22.49 H8.43 V19.68 H5.62 Z M22.49,19.68 V22.49 H25.30 V19.68 H22.49 Z M30.92,19.68 V22.49 H33.73 V19.68 H30.92 Z M33.73,19.68 V22.49 H36.54 V19.68 H33.73 Z M39.35,19.68 V22.49 H42.16 V19.68 H39.35 Z M42.16,19.68 V22.49 H44.97 V19.68 H42.16 Z M44.97,19.68 V22.49 H47.78 V19.68 H44.97 Z M47.78,19.68 V22.49 H50.59 V19.68 H47.78 Z M50.59,19.68 V22.49 H53.41 V19.68 H50.59 Z M53.41,19.68 V22.49 H56.22 V19.68 H53.41 Z M61.84,19.68 V22.49 H64.65 V19.68 H61.84 Z M64.65,19.68 V22.49 H67.46 V19.68 H64.65 Z M67.46,19.68 V22.49 H70.27 V19.68 H67.46 Z M78.70,19.68 V22.49 H81.51 V19.68 H78.70 Z M95.57,19.68 V22.49 H98.38 V19.68 H95.57 Z M5.62,22.49 V25.30 H8.43 V22.49 H5.62 Z M8.43,22.49 V25.30 H11.24 V22.49 H8.43 Z M11.24,22.49 V25.30 H14.05 V22.49 H11.24 Z M14.05,22.49 V25.30 H16.86 V22.49 H14.05 Z M16.86,22.49 V25.30 H19.68 V22.49 H16.86 Z M19.68,22.49 V25.30 H22.49 V22.49 H19.68 Z M22.49,22.49 V25.30 H25.30 V22.49 H22.49 Z M28.11,22.49 V25.30 H30.92 V22.49 H28.11 Z M33.73,22.49 V25.30 H36.54 V22.49 H33.73 Z M39.35,22.49 V25.30 H42.16 V22.49 H39.35 Z M44.97,22.49 V25.30 H47.78 V22.49 H44.97 Z M50.59,22.49 V25.30 H53.41 V22.49 H50.59 Z M56.22,22.49 V25.30 H59.03 V22.49 H56.22 Z M61.84,22.49 V25.30 H64.65 V22.49 H61.84 Z M67.46,22.49 V25.30 H70.27 V22.49 H67.46 Z M73.08,22.49 V25.30 H75.89 V22.49 H73.08 Z M78.70,22.49 V25.30 H81.51 V22.49 H78.70 Z M81.51,22.49 V25.30 H84.32 V22.49 H81.51 Z M84.32,22.49 V25.30 H87.14 V22.49 H84.32 Z M87.14,22.49 V25.30 H89.95 V22.49 H87.14 Z M89.95,22.49 V25.30 H92.76 V22.49 H89.95 Z M92.76,22.49 V25.30 H95.57 V22.49 H92.76 Z M95.57,22.49 V25.30 H98.38 V22.49 H95.57 Z M28.11,25.30 V28.11 H30.92 V25.30 H28.11 Z M33.73,25.30 V28.11 H36.54 V25.30 H33.73 Z M39.35,25.30 V28.11 H42.16 V25.30 H39.35 Z M47.78,25.30 V28.11 H50.59 V25.30 H47.78 Z M53.41,25.30 V28.11 H56.22 V25.30 H53.41 Z M56.22,25.30 V28.11 H59.03 V25.30 H56.22 Z M61.84,25.30 V28.11 H64.65 V25.30 H61.84 Z M64.65,25.30 V28.11 H67.46 V25.30 H64.65 Z M5.62,28.11 V30.92 H8.43 V28.11 H5.62 Z M14.05,28.11 V30.92 H16.86 V28.11 H14.05 Z M16.86,28.11 V30.92 H19.68 V28.11 H16.86 Z M19.68,28.11 V30.92 H22.49 V28.11 H19.68 Z M22.49,28.11 V30.92 H25.30 V28.11 H22.49 Z M25.30,28.11 V30.92 H28.11 V28.11 H25.30 Z M28.11,28.11 V30.92 H30.92 V28.11 H28.11 Z M33.73,28.11 V30.92 H36.54 V28.11 H33.73 Z M39.35,28.11 V30.92 H42.16 V28.11 H39.35 Z M42.16,28.11 V30.92 H44.97 V28.11 H42.16 Z M44.97,28.11 V30.92 H47.78 V28.11 H44.97 Z M47.78,28.11 V30.92 H50.59 V28.11 H47.78 Z M53.41,28.11 V30.92 H56.22 V28.11 H53.41 Z M64.65,28.11 V30.92 H67.46 V28.11 H64.65 Z M70.27,28.11 V30.92 H73.08 V28.11 H70.27 Z M73.08,28.11 V30.92 H75.89 V28.11 H73.08 Z M75.89,28.11 V30.92 H78.70 V28.11 H75.89 Z M78.70,28.11 V30.92 H81.51 V28.11 H78.70 Z M84.32,28.11 V30.92 H87.14 V28.11 H84.32 Z M95.57,28.11 V30.92 H98.38 V28.11 H95.57 Z M11.24,30.92 V33.73 H14.05 V30.92 H11.24 Z M14.05,30.92 V33.73 H16.86 V30.92 H14.05 Z M16.86,30.92 V33.73 H19.68 V30.92 H16.86 Z M25.30,30.92 V33.73 H28.11 V30.92 H25.30 Z M30.92,30.92 V33.73 H33.73 V30.92 H30.92 Z M36.54,30.92 V33.73 H39.35 V30.92 H36.54 Z M42.16,30.92 V33.73 H44.97 V30.92 H42.16 Z M47.78,30.92 V33.73 H50.59 V30.92 H47.78 Z M53.41,30.92 V33.73 H56.22 V30.92 H53.41 Z M59.03,30.92 V33.73 H61.84 V30.92 H59.03 Z M61.84,30.92 V33.73 H64.65 V30.92 H61.84 Z M64.65,30.92 V33.73 H67.46 V30.92 H64.65 Z M70.27,30.92 V33.73 H73.08 V30.92 H70.27 Z M73.08,30.92 V33.73 H75.89 V30.92 H73.08 Z M75.89,30.92 V33.73 H78.70 V30.92 H75.89 Z M81.51,30.92 V33.73 H84.32 V30.92 H81.51 Z M87.14,30.92 V33.73 H89.95 V30.92 H87.14 Z M92.76,30.92 V33.73 H95.57 V30.92 H92.76 Z M11.24,33.73 V36.54 H14.05 V33.73 H11.24 Z M14.05,33.73 V36.54 H16.86 V33.73 H14.05 Z M16.86,33.73 V36.54 H19.68 V33.73 H16.86 Z M19.68,33.73 V36.54 H22.49 V33.73 H19.68 Z M22.49,33.73 V36.54 H25.30 V33.73 H22.49 Z M25.30,33.73 V36.54 H28.11 V33.73 H25.30 Z M28.11,33.73 V36.54 H30.92 V33.73 H28.11 Z M39.35,33.73 V36.54 H42.16 V33.73 H39.35 Z M47.78,33.73 V36.54 H50.59 V33.73 H47.78 Z M50.59,33.73 V36.54 H53.41 V33.73 H50.59 Z M53.41,33.73 V36.54 H56.22 V33.73 H53.41 Z M56.22,33.73 V36.54 H59.03 V33.73 H56.22 Z M64.65,33.73 V36.54 H67.46 V33.73 H64.65 Z M70.27,33.73 V36.54 H73.08 V33.73 H70.27 Z M73.08,33.73 V36.54 H75.89 V33.73 H73.08 Z M78.70,33.73 V36.54 H81.51 V33.73 H78.70 Z M84.32,33.73 V36.54 H87.14 V33.73 H84.32 Z M89.95,33.73 V36.54 H92.76 V33.73 H89.95 Z M95.57,33.73 V36.54 H98.38 V33.73 H95.57 Z M5.62,36.54 V39.35 H8.43 V36.54 H5.62 Z M19.68,36.54 V39.35 H22.49 V36.54 H19.68 Z M28.11,36.54 V39.35 H30.92 V36.54 H28.11 Z M36.54,36.54 V39.35 H39.35 V36.54 H36.54 Z M50.59,36.54 V39.35 H53.41 V36.54 H50.59 Z M53.41,36.54 V39.35 H56.22 V36.54 H53.41 Z M59.03,36.54 V39.35 H61.84 V36.54 H59.03 Z M67.46,36.54 V39.35 H70.27 V36.54 H67.46 Z M70.27,36.54 V39.35 H73.08 V36.54 H70.27 Z M73.08,36.54 V39.35 H75.89 V36.54 H73.08 Z M78.70,36.54 V39.35 H81.51 V36.54 H78.70 Z M81.51,36.54 V39.35 H84.32 V36.54 H81.51 Z M89.95,36.54 V39.35 H92.76 V36.54 H89.95 Z M92.76,36.54 V39.35 H95.57 V36.54 H92.76 Z M5.62,39.35 V42.16 H8.43 V39.35 H5.62 Z M8.43,39.35 V42.16 H11.24 V39.35 H8.43 Z M22.49,39.35 V42.16 H25.30 V39.35 H22.49 Z M25.30,39.35 V42.16 H28.11 V39.35 H25.30 Z M28.11,39.35 V42.16 H30.92 V39.35 H28.11 Z M36.54,39.35 V42.16 H39.35 V39.35 H36.54 Z M42.16,39.35 V42.16 H44.97 V39.35 H42.16 Z M44.97,39.35 V42.16 H47.78 V39.35 H44.97 Z M50.59,39.35 V42.16 H53.41 V39.35 H50.59 Z M56.22,39.35 V42.16 H59.03 V39.35 H56.22 Z M61.84,39.35 V42.16 H64.65 V39.35 H61.84 Z M67.46,39.35 V42.16 H70.27 V39.35 H67.46 Z M73.08,39.35 V42.16 H75.89 V39.35 H73.08 Z M81.51,39.35 V42.16 H84.32 V39.35 H81.51 Z M89.95,39.35 V42.16 H92.76 V39.35 H89.95 Z M92.76,39.35 V42.16 H95.57 V39.35 H92.76 Z M11.24,42.16 V44.97 H14.05 V42.16 H11.24 Z M19.68,42.16 V44.97 H22.49 V42.16 H19.68 Z M30.92,42.16 V44.97 H33.73 V42.16 H30.92 Z M39.35,42.16 V44.97 H42.16 V42.16 H39.35 Z M44.97,42.16 V44.97 H47.78 V42.16 H44.97 Z M47.78,42.16 V44.97 H50.59 V42.16 H47.78 Z M50.59,42.16 V44.97 H53.41 V42.16 H50.59 Z M56.22,42.16 V44.97 H59.03 V42.16 H56.22 Z M61.84,42.16 V44.97 H64.65 V42.16 H61.84 Z M67.46,42.16 V44.97 H70.27 V42.16 H67.46 Z M73.08,42.16 V44.97 H75.89 V42.16 H73.08 Z M81.51,42.16 V44.97 H84.32 V42.16 H81.51 Z M87.14,42.16 V44.97 H89.95 V42.16 H87.14 Z M89.95,42.16 V44.97 H92.76 V42.16 H89.95 Z M5.62,44.97 V47.78 H8.43 V44.97 H5.62 Z M14.05,44.97 V47.78 H16.86 V44.97 H14.05 Z M16.86,44.97 V47.78 H19.68 V44.97 H16.86 Z M19.68,44.97 V47.78 H22.49 V44.97 H19.68 Z M22.49,44.97 V47.78 H25.30 V44.97 H22.49 Z M25.30,44.97 V47.78 H28.11 V44.97 H25.30 Z M30.92,44.97 V47.78 H33.73 V44.97 H30.92 Z M36.54,44.97 V47.78 H39.35 V44.97 H36.54 Z M39.35,44.97 V47.78 H42.16 V44.97 H39.35 Z M47.78,44.97 V47.78 H50.59 V44.97 H47.78 Z M50.59,44.97 V47.78 H53.41 V44.97 H50.59 Z M53.41,44.97 V47.78 H56.22 V44.97 H53.41 Z M59.03,44.97 V47.78 H61.84 V44.97 H59.03 Z M61.84,44.97 V47.78 H64.65 V44.97 H61.84 Z M64.65,44.97 V47.78 H67.46 V44.97 H64.65 Z M67.46,44.97 V47.78 H70.27 V44.97 H67.46 Z M73.08,44.97 V47.78 H75.89 V44.97 H73.08 Z M84.32,44.97 V47.78 H87.14 V44.97 H84.32 Z M87.14,44.97 V47.78 H89.95 V44.97 H87.14 Z M89.95,44.97 V47.78 H92.76 V44.97 H89.95 Z M95.57,44.97 V47.78 H98.38 V44.97 H95.57 Z M5.62,47.78 V50.59 H8.43 V47.78 H5.62 Z M25.30,47.78 V50.59 H28.11 V47.78 H25.30 Z M30.92,47.78 V50.59 H33.73 V47.78 H30.92 Z M33.73,47.78 V50.59 H36.54 V47.78 H33.73 Z M50.59,47.78 V50.59 H53.41 V47.78 H50.59 Z M53.41,47.78 V50.59 H56.22 V47.78 H53.41 Z M56.22,47.78 V50.59 H59.03 V47.78 H56.22 Z M59.03,47.78 V50.59 H61.84 V47.78 H59.03 Z M67.46,47.78 V50.59 H70.27 V47.78 H67.46 Z M70.27,47.78 V50.59 H73.08 V47.78 H70.27 Z M75.89,47.78 V50.59 H78.70 V47.78 H75.89 Z M78.70,47.78 V50.59 H81.51 V47.78 H78.70 Z M81.51,47.78 V50.59 H84.32 V47.78 H81.51 Z M84.32,47.78 V50.59 H87.14 V47.78 H84.32 Z M95.57,47.78 V50.59 H98.38 V47.78 H95.57 Z M5.62,50.59 V53.41 H8.43 V50.59 H5.62 Z M19.68,50.59 V53.41 H22.49 V50.59 H19.68 Z M22.49,50.59 V53.41 H25.30 V50.59 H22.49 Z M25.30,50.59 V53.41 H28.11 V50.59 H25.30 Z M33.73,50.59 V53.41 H36.54 V50.59 H33.73 Z M36.54,50.59 V53.41 H39.35 V50.59 H36.54 Z M42.16,50.59 V53.41 H44.97 V50.59 H42.16 Z M44.97,50.59 V53.41 H47.78 V50.59 H44.97 Z M53.41,50.59 V53.41 H56.22 V50.59 H53.41 Z M61.84,50.59 V53.41 H64.65 V50.59 H61.84 Z M70.27,50.59 V53.41 H73.08 V50.59 H70.27 Z M73.08,50.59 V53.41 H75.89 V50.59 H73.08 Z M75.89,50.59 V53.41 H78.70 V50.59 H75.89 Z M78.70,50.59 V53.41 H81.51 V50.59 H78.70 Z M81.51,50.59 V53.41 H84.32 V50.59 H81.51 Z M87.14,50.59 V53.41 H89.95 V50.59 H87.14 Z M89.95,50.59 V53.41 H92.76 V50.59 H89.95 Z M5.62,53.41 V56.22 H8.43 V53.41 H5.62 Z M8.43,53.41 V56.22 H11.24 V53.41 H8.43 Z M14.05,53.41 V56.22 H16.86 V53.41 H14.05 Z M16.86,53.41 V56.22 H19.68 V53.41 H16.86 Z M19.68,53.41 V56.22 H22.49 V53.41 H19.68 Z M25.30,53.41 V56.22 H28.11 V53.41 H25.30 Z M28.11,53.41 V56.22 H30.92 V53.41 H28.11 Z M33.73,53.41 V56.22 H36.54 V53.41 H33.73 Z M36.54,53.41 V56.22 H39.35 V53.41 H36.54 Z M47.78,53.41 V56.22 H50.59 V53.41 H47.78 Z M50.59,53.41 V56.22 H53.41 V53.41 H50.59 Z M53.41,53.41 V56.22 H56.22 V53.41 H53.41 Z M64.65,53.41 V56.22 H67.46 V53.41 H64.65 Z M67.46,53.41 V56.22 H70.27 V53.41 H67.46 Z M70.27,53.41 V56.22 H73.08 V53.41 H70.27 Z M73.08,53.41 V56.22 H75.89 V53.41 H73.08 Z M78.70,53.41 V56.22 H81.51 V53.41 H78.70 Z M81.51,53.41 V56.22 H84.32 V53.41 H81.51 Z M89.95,53.41 V56.22 H92.76 V53.41 H89.95 Z M92.76,53.41 V56.22 H95.57 V53.41 H92.76 Z M95.57,53.41 V56.22 H98.38 V53.41 H95.57 Z M5.62,56.22 V59.03 H8.43 V56.22 H5.62 Z M14.05,56.22 V59.03 H16.86 V56.22 H14.05 Z M16.86,56.22 V59.03 H19.68 V56.22 H16.86 Z M22.49,56.22 V59.03 H25.30 V56.22 H22.49 Z M30.92,56.22 V59.03 H33.73 V56.22 H30.92 Z M36.54,56.22 V59.03 H39.35 V56.22 H36.54 Z M39.35,56.22 V59.03 H42.16 V56.22 H39.35 Z M44.97,56.22 V59.03 H47.78 V56.22 H44.97 Z M47.78,56.22 V59.03 H50.59 V56.22 H47.78 Z M53.41,56.22 V59.03 H56.22 V56.22 H53.41 Z M56.22,56.22 V59.03 H59.03 V56.22 H56.22 Z M64.65,56.22 V59.03 H67.46 V56.22 H64.65 Z M70.27,56.22 V59.03 H73.08 V56.22 H70.27 Z M81.51,56.22 V59.03 H84.32 V56.22 H81.51 Z M84.32,56.22 V59.03 H87.14 V56.22 H84.32 Z M89.95,56.22 V59.03 H92.76 V56.22 H89.95 Z M8.43,59.03 V61.84 H11.24 V59.03 H8.43 Z M11.24,59.03 V61.84 H14.05 V59.03 H11.24 Z M16.86,59.03 V61.84 H19.68 V59.03 H16.86 Z M19.68,59.03 V61.84 H22.49 V59.03 H19.68 Z M28.11,59.03 V61.84 H30.92 V59.03 H28.11 Z M36.54,59.03 V61.84 H39.35 V59.03 H36.54 Z M42.16,59.03 V61.84 H44.97 V59.03 H42.16 Z M44.97,59.03 V61.84 H47.78 V59.03 H44.97 Z M47.78,59.03 V61.84 H50.59 V59.03 H47.78 Z M61.84,59.03 V61.84 H64.65 V59.03 H61.84 Z M64.65,59.03 V61.84 H67.46 V59.03 H64.65 Z M73.08,59.03 V61.84 H75.89 V59.03 H73.08 Z M81.51,59.03 V61.84 H84.32 V59.03 H81.51 Z M87.14,59.03 V61.84 H89.95 V59.03 H87.14 Z M89.95,59.03 V61.84 H92.76 V59.03 H89.95 Z M92.76,59.03 V61.84 H95.57 V59.03 H92.76 Z M5.62,61.84 V64.65 H8.43 V61.84 H5.62 Z M11.24,61.84 V64.65 H14.05 V61.84 H11.24 Z M14.05,61.84 V64.65 H16.86 V61.84 H14.05 Z M16.86,61.84 V64.65 H19.68 V61.84 H16.86 Z M22.49,61.84 V64.65 H25.30 V61.84 H22.49 Z M28.11,61.84 V64.65 H30.92 V61.84 H28.11 Z M36.54,61.84 V64.65 H39.35 V61.84 H36.54 Z M39.35,61.84 V64.65 H42.16 V61.84 H39.35 Z M47.78,61.84 V64.65 H50.59 V61.84 H47.78 Z M50.59,61.84 V64.65 H53.41 V61.84 H50.59 Z M56.22,61.84 V64.65 H59.03 V61.84 H56.22 Z M64.65,61.84 V64.65 H67.46 V61.84 H64.65 Z M67.46,61.84 V64.65 H70.27 V61.84 H67.46 Z M75.89,61.84 V64.65 H78.70 V61.84 H75.89 Z M78.70,61.84 V64.65 H81.51 V61.84 H78.70 Z M84.32,61.84 V64.65 H87.14 V61.84 H84.32 Z M92.76,61.84 V64.65 H95.57 V61.84 H92.76 Z M95.57,61.84 V64.65 H98.38 V61.84 H95.57 Z M11.24,64.65 V67.46 H14.05 V64.65 H11.24 Z M25.30,64.65 V67.46 H28.11 V64.65 H25.30 Z M28.11,64.65 V67.46 H30.92 V64.65 H28.11 Z M33.73,64.65 V67.46 H36.54 V64.65 H33.73 Z M36.54,64.65 V67.46 H39.35 V64.65 H36.54 Z M47.78,64.65 V67.46 H50.59 V64.65 H47.78 Z M50.59,64.65 V67.46 H53.41 V64.65 H50.59 Z M53.41,64.65 V67.46 H56.22 V64.65 H53.41 Z M64.65,64.65 V67.46 H67.46 V64.65 H64.65 Z M70.27,64.65 V67.46 H73.08 V64.65 H70.27 Z M73.08,64.65 V67.46 H75.89 V64.65 H73.08 Z M78.70,64.65 V67.46 H81.51 V64.65 H78.70 Z M81.51,64.65 V67.46 H84.32 V64.65 H81.51 Z M92.76,64.65 V67.46 H95.57 V64.65 H92.76 Z M95.57,64.65 V67.46 H98.38 V64.65 H95.57 Z M5.62,67.46 V70.27 H8.43 V67.46 H5.62 Z M19.68,67.46 V70.27 H22.49 V67.46 H19.68 Z M22.49,67.46 V70.27 H25.30 V67.46 H22.49 Z M25.30,67.46 V70.27 H28.11 V67.46 H25.30 Z M28.11,67.46 V70.27 H30.92 V67.46 H28.11 Z M30.92,67.46 V70.27 H33.73 V67.46 H30.92 Z M36.54,67.46 V70.27 H39.35 V67.46 H36.54 Z M50.59,67.46 V70.27 H53.41 V67.46 H50.59 Z M59.03,67.46 V70.27 H61.84 V67.46 H59.03 Z M61.84,67.46 V70.27 H64.65 V67.46 H61.84 Z M73.08,67.46 V70.27 H75.89 V67.46 H73.08 Z M75.89,67.46 V70.27 H78.70 V67.46 H75.89 Z M78.70,67.46 V70.27 H81.51 V67.46 H78.70 Z M87.14,67.46 V70.27 H89.95 V67.46 H87.14 Z M89.95,67.46 V70.27 H92.76 V67.46 H89.95 Z M92.76,67.46 V70.27 H95.57 V67.46 H92.76 Z M95.57,67.46 V70.27 H98.38 V67.46 H95.57 Z M5.62,70.27 V73.08 H8.43 V70.27 H5.62 Z M11.24,70.27 V73.08 H14.05 V70.27 H11.24 Z M14.05,70.27 V73.08 H16.86 V70.27 H14.05 Z M16.86,70.27 V73.08 H19.68 V70.27 H16.86 Z M28.11,70.27 V73.08 H30.92 V70.27 H28.11 Z M30.92,70.27 V73.08 H33.73 V70.27 H30.92 Z M33.73,70.27 V73.08 H36.54 V70.27 H33.73 Z M39.35,70.27 V73.08 H42.16 V70.27 H39.35 Z M42.16,70.27 V73.08 H44.97 V70.27 H42.16 Z M44.97,70.27 V73.08 H47.78 V70.27 H44.97 Z M47.78,70.27 V73.08 H50.59 V70.27 H47.78 Z M50.59,70.27 V73.08 H53.41 V70.27 H50.59 Z M53.41,70.27 V73.08 H56.22 V70.27 H53.41 Z M56.22,70.27 V73.08 H59.03 V70.27 H56.22 Z M59.03,70.27 V73.08 H61.84 V70.27 H59.03 Z M64.65,70.27 V73.08 H67.46 V70.27 H64.65 Z M67.46,70.27 V73.08 H70.27 V70.27 H67.46 Z M73.08,70.27 V73.08 H75.89 V70.27 H73.08 Z M89.95,70.27 V73.08 H92.76 V70.27 H89.95 Z M92.76,70.27 V73.08 H95.57 V70.27 H92.76 Z M95.57,70.27 V73.08 H98.38 V70.27 H95.57 Z M11.24,73.08 V75.89 H14.05 V73.08 H11.24 Z M22.49,73.08 V75.89 H25.30 V73.08 H22.49 Z M25.30,73.08 V75.89 H28.11 V73.08 H25.30 Z M28.11,73.08 V75.89 H30.92 V73.08 H28.11 Z M36.54,73.08 V75.89 H39.35 V73.08 H36.54 Z M39.35,73.08 V75.89 H42.16 V73.08 H39.35 Z M47.78,73.08 V75.89 H50.59 V73.08 H47.78 Z M50.59,73.08 V75.89 H53.41 V73.08 H50.59 Z M56.22,73.08 V75.89 H59.03 V73.08 H56.22 Z M59.03,73.08 V75.89 H61.84 V73.08 H59.03 Z M61.84,73.08 V75.89 H64.65 V73.08 H61.84 Z M70.27,73.08 V75.89 H73.08 V73.08 H70.27 Z M73.08,73.08 V75.89 H75.89 V73.08 H73.08 Z M75.89,73.08 V75.89 H78.70 V73.08 H75.89 Z M78.70,73.08 V75.89 H81.51 V73.08 H78.70 Z M81.51,73.08 V75.89 H84.32 V73.08 H81.51 Z M84.32,73.08 V75.89 H87.14 V73.08 H84.32 Z M87.14,73.08 V75.89 H89.95 V73.08 H87.14 Z M89.95,73.08 V75.89 H92.76 V73.08 H89.95 Z M92.76,73.08 V75.89 H95.57 V73.08 H92.76 Z M95.57,73.08 V75.89 H98.38 V73.08 H95.57 Z M28.11,75.89 V78.70 H30.92 V75.89 H28.11 Z M30.92,75.89 V78.70 H33.73 V75.89 H30.92 Z M33.73,75.89 V78.70 H36.54 V75.89 H33.73 Z M42.16,75.89 V78.70 H44.97 V75.89 H42.16 Z M44.97,75.89 V78.70 H47.78 V75.89 H44.97 Z M47.78,75.89 V78.70 H50.59 V75.89 H47.78 Z M56.22,75.89 V78.70 H59.03 V75.89 H56.22 Z M59.03,75.89 V78.70 H61.84 V75.89 H59.03 Z M67.46,75.89 V78.70 H70.27 V75.89 H67.46 Z M73.08,75.89 V78.70 H75.89 V75.89 H73.08 Z M84.32,75.89 V78.70 H87.14 V75.89 H84.32 Z M92.76,75.89 V78.70 H95.57 V75.89 H92.76 Z M5.62,78.70 V81.51 H8.43 V78.70 H5.62 Z M8.43,78.70 V81.51 H11.24 V78.70 H8.43 Z M11.24,78.70 V81.51 H14.05 V78.70 H11.24 Z M14.05,78.70 V81.51 H16.86 V78.70 H14.05 Z M16.86,78.70 V81.51 H19.68 V78.70 H16.86 Z M19.68,78.70 V81.51 H22.49 V78.70 H19.68 Z M22.49,78.70 V81.51 H25.30 V78.70 H22.49 Z M28.11,78.70 V81.51 H30.92 V78.70 H28.11 Z M39.35,78.70 V81.51 H42.16 V78.70 H39.35 Z M44.97,78.70 V81.51 H47.78 V78.70 H44.97 Z M47.78,78.70 V81.51 H50.59 V78.70 H47.78 Z M50.59,78.70 V81.51 H53.41 V78.70 H50.59 Z M56.22,78.70 V81.51 H59.03 V78.70 H56.22 Z M59.03,78.70 V81.51 H61.84 V78.70 H59.03 Z M61.84,78.70 V81.51 H64.65 V78.70 H61.84 Z M73.08,78.70 V81.51 H75.89 V78.70 H73.08 Z M78.70,78.70 V81.51 H81.51 V78.70 H78.70 Z M84.32,78.70 V81.51 H87.14 V78.70 H84.32 Z M87.14,78.70 V81.51 H89.95 V78.70 H87.14 Z M89.95,78.70 V81.51 H92.76 V78.70 H89.95 Z M5.62,81.51 V84.32 H8.43 V81.51 H5.62 Z M22.49,81.51 V84.32 H25.30 V81.51 H22.49 Z M28.11,81.51 V84.32 H30.92 V81.51 H28.11 Z M42.16,81.51 V84.32 H44.97 V81.51 H42.16 Z M47.78,81.51 V84.32 H50.59 V81.51 H47.78 Z M56.22,81.51 V84.32 H59.03 V81.51 H56.22 Z M59.03,81.51 V84.32 H61.84 V81.51 H59.03 Z M73.08,81.51 V84.32 H75.89 V81.51 H73.08 Z M84.32,81.51 V84.32 H87.14 V81.51 H84.32 Z M87.14,81.51 V84.32 H89.95 V81.51 H87.14 Z M89.95,81.51 V84.32 H92.76 V81.51 H89.95 Z M5.62,84.32 V87.14 H8.43 V84.32 H5.62 Z M11.24,84.32 V87.14 H14.05 V84.32 H11.24 Z M14.05,84.32 V87.14 H16.86 V84.32 H14.05 Z M16.86,84.32 V87.14 H19.68 V84.32 H16.86 Z M22.49,84.32 V87.14 H25.30 V84.32 H22.49 Z M28.11,84.32 V87.14 H30.92 V84.32 H28.11 Z M39.35,84.32 V87.14 H42.16 V84.32 H39.35 Z M47.78,84.32 V87.14 H50.59 V84.32 H47.78 Z M50.59,84.32 V87.14 H53.41 V84.32 H50.59 Z M61.84,84.32 V87.14 H64.65 V84.32 H61.84 Z M73.08,84.32 V87.14 H75.89 V84.32 H73.08 Z M75.89,84.32 V87.14 H78.70 V84.32 H75.89 Z M78.70,84.32 V87.14 H81.51 V84.32 H78.70 Z M81.51,84.32 V87.14 H84.32 V84.32 H81.51 Z M84.32,84.32 V87.14 H87.14 V84.32 H84.32 Z M87.14,84.32 V87.14 H89.95 V84.32 H87.14 Z M89.95,84.32 V87.14 H92.76 V84.32 H89.95 Z M5.62,87.14 V89.95 H8.43 V87.14 H5.62 Z M11.24,87.14 V89.95 H14.05 V87.14 H11.24 Z M14.05,87.14 V89.95 H16.86 V87.14 H14.05 Z M16.86,87.14 V89.95 H19.68 V87.14 H16.86 Z M22.49,87.14 V89.95 H25.30 V87.14 H22.49 Z M28.11,87.14 V89.95 H30.92 V87.14 H28.11 Z M30.92,87.14 V89.95 H33.73 V87.14 H30.92 Z M33.73,87.14 V89.95 H36.54 V87.14 H33.73 Z M39.35,87.14 V89.95 H42.16 V87.14 H39.35 Z M50.59,87.14 V89.95 H53.41 V87.14 H50.59 Z M53.41,87.14 V89.95 H56.22 V87.14 H53.41 Z M56.22,87.14 V89.95 H59.03 V87.14 H56.22 Z M61.84,87.14 V89.95 H64.65 V87.14 H61.84 Z M67.46,87.14 V89.95 H70.27 V87.14 H67.46 Z M73.08,87.14 V89.95 H75.89 V87.14 H73.08 Z M78.70,87.14 V89.95 H81.51 V87.14 H78.70 Z M84.32,87.14 V89.95 H87.14 V87.14 H84.32 Z M89.95,87.14 V89.95 H92.76 V87.14 H89.95 Z M92.76,87.14 V89.95 H95.57 V87.14 H92.76 Z M5.62,89.95 V92.76 H8.43 V89.95 H5.62 Z M11.24,89.95 V92.76 H14.05 V89.95 H11.24 Z M14.05,89.95 V92.76 H16.86 V89.95 H14.05 Z M16.86,89.95 V92.76 H19.68 V89.95 H16.86 Z M22.49,89.95 V92.76 H25.30 V89.95 H22.49 Z M30.92,89.95 V92.76 H33.73 V89.95 H30.92 Z M42.16,89.95 V92.76 H44.97 V89.95 H42.16 Z M53.41,89.95 V92.76 H56.22 V89.95 H53.41 Z M64.65,89.95 V92.76 H67.46 V89.95 H64.65 Z M67.46,89.95 V92.76 H70.27 V89.95 H67.46 Z M75.89,89.95 V92.76 H78.70 V89.95 H75.89 Z M87.14,89.95 V92.76 H89.95 V89.95 H87.14 Z M5.62,92.76 V95.57 H8.43 V92.76 H5.62 Z M22.49,92.76 V95.57 H25.30 V92.76 H22.49 Z M30.92,92.76 V95.57 H33.73 V92.76 H30.92 Z M33.73,92.76 V95.57 H36.54 V92.76 H33.73 Z M36.54,92.76 V95.57 H39.35 V92.76 H36.54 Z M44.97,92.76 V95.57 H47.78 V92.76 H44.97 Z M50.59,92.76 V95.57 H53.41 V92.76 H50.59 Z M56.22,92.76 V95.57 H59.03 V92.76 H56.22 Z M59.03,92.76 V95.57 H61.84 V92.76 H59.03 Z M64.65,92.76 V95.57 H67.46 V92.76 H64.65 Z M67.46,92.76 V95.57 H70.27 V92.76 H67.46 Z M75.89,92.76 V95.57 H78.70 V92.76 H75.89 Z M81.51,92.76 V95.57 H84.32 V92.76 H81.51 Z M87.14,92.76 V95.57 H89.95 V92.76 H87.14 Z M5.62,95.57 V98.38 H8.43 V95.57 H5.62 Z M8.43,95.57 V98.38 H11.24 V95.57 H8.43 Z M11.24,95.57 V98.38 H14.05 V95.57 H11.24 Z M14.05,95.57 V98.38 H16.86 V95.57 H14.05 Z M16.86,95.57 V98.38 H19.68 V95.57 H16.86 Z M19.68,95.57 V98.38 H22.49 V95.57 H19.68 Z M22.49,95.57 V98.38 H25.30 V95.57 H22.49 Z M28.11,95.57 V98.38 H30.92 V95.57 H28.11 Z M36.54,95.57 V98.38 H39.35 V95.57 H36.54 Z M39.35,95.57 V98.38 H42.16 V95.57 H39.35 Z M59.03,95.57 V98.38 H61.84 V95.57 H59.03 Z M70.27,95.57 V98.38 H73.08 V95.57 H70.27 Z M81.51,95.57 V98.38 H84.32 V95.57 H81.51 Z M95.57,95.57 V98.38 H98.38 V95.57 H95.57 Z " /></svg></div><span>On a PC right now? Scan this to get Warp on your phone.</span></div>
+            <ol class="steps">
+                <li><b>Open Warp on both.</b> On the same Wi-Fi they find each other by themselves.</li>
+                <li><b>Pair them.</b> Scan the code once and they stay connected on any network.</li>
+                <li><b>Send something.</b> Tap a device, choose a file, watch it fly.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="questions" class="dark questions">
+        <div class="wrap">
+            <h2>Questions</h2>
+            <div class="list">
+                <details><summary>Does Warp cost anything?</summary><p>No. Download it and use it. There is no account and nothing to subscribe to.</p></details>
+                <details><summary>Do both devices have to be on the same Wi-Fi?</summary><p>No, but it is the easiest and usually the fastest way. Paired devices also find each other when they are on different networks.</p></details>
+                <details><summary>Does it work without internet?</summary><p>Your devices need the internet to find each other. After that, files on the same Wi-Fi take the direct way.</p></details>
+                <details><summary>Is there a version for iPhone or Mac?</summary><p>Not yet. Warp runs on Windows 10 and 11 and on Android 10 or newer.</p></details>
+                <details><summary>Can my phone control everything on the PC?</summary><p>Almost. Windows keeps programs that run as administrator out of reach, and that is a good thing.</p></details>
+                <details><summary>How do I remove it?</summary><p>On the PC in the Windows settings under “Apps”, on the phone like any other app. Files that you received stay where they are.</p></details>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="dark">
+    <div class="wrap">
+        <a class="brand" href="#start"><svg><use href="#logo"/></svg>Warp</a>
+        <span class="made-by">made by networ<b>KING<svg aria-hidden="true"><use href="#crown"/></svg></b></span>
+    </div>
+</footer>
+
+<dialog id="link">
+    <svg class="link-logo"><use href="#logo"/></svg>
+    <h2></h2>
+    <p class="link-code"></p>
+    <p class="link-text"></p>
+    <a class="button link-open" hidden>Open in Warp</a>
+    <form method="dialog"><button class="button quiet">I don't have Warp yet</button></form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
