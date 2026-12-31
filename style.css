@@ -293,7 +293,7 @@ section, footer { position: relative; }
 .cinema .search { transition: opacity .3s; }
 .cinema:has(.now-card.shown) .search { opacity: 0; }
 
-/* Pictures of the devices */
+/* Profile pictures */
 
 .faces { display: grid; grid-template-columns: 1.050fr 1fr; align-items: center; gap: 40px 72px; margin: 56px 0 24px; scroll-margin-top: 110px; }
 .faces h3 { margin-bottom: 10px; font: 800 38px/1.150 var(--display); }

@@ -656,7 +656,7 @@ if (/Android/.test(navigator.userAgent)) {
     $('.hero [data-for=android]').classList.remove('quiet');
 }
 
-// A picture for the phone
+// A profile picture to try
 for (const button of $$('[data-face]')) button.addEventListener('click', _ => {
     for (const other of $$('[data-face]')) other.setAttribute('aria-pressed', other === button);
     for (const image of $$('.face-page img')) {

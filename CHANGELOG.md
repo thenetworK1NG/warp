@@ -2,6 +2,19 @@
 
 All releases of Warp, newest first. The latest version is always at [thenetwork1ng.github.io/warp](https://thenetwork1ng.github.io/warp/).
 
+## Windows 2.3.1 · Android 2.1.1
+
+31 December 2026
+
+**Profile pictures**
+
+- Your picture is now a true profile picture. Only you can set it, and everyone sees you with the same one.
+- Tap someone's profile picture on their page to see it in full size.
+
+**Removed**
+
+- Setting a different picture for another person's device.
+
 ## Windows 2.3.0 · Android 2.1.0
 
 31 December 2026
