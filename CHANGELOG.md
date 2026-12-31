@@ -1,103 +1,195 @@
 # Changelog
 
-Everything that is new in Warp, newest first. Downloads: https://thenetwork1ng.github.io/warp/
+All releases of Warp, newest first. The latest version is always at [thenetwork1ng.github.io/warp](https://thenetwork1ng.github.io/warp/).
 
-## 2.1.1 (2026-12-31, Windows)
+## Windows 2.3.0 · Android 2.1.0
 
-- Warp opens with its logo when it starts. The panel slides out by itself, also after you sign in to Windows, and closes again after a few seconds if you do not need it.
-- Fixed: after a start by hand the panel closed at once and the intro played unseen.
+31 December 2026
 
-## 2.1.0 (2026-12-31, Windows)
+**Device pictures**
 
-- The Warp pointer: while a phone is the mouse, the pointer of the PC glows and shows what you do. A trail for moving, sparks for a click, a green ring for a right-click, a turning ring for dragging, arrows for scrolling and dots for typing.
-- Your own pointer is back as soon as the phone stops. The Warp pointer can be switched off in the settings.
+- Give your phone, PC or TV a picture of its own. Your other devices show it in the device list, on the device's page, during transfers and when it asks for permission.
+- Use a photo and move or zoom it into place, or choose one of ten ready-made pictures. On a TV, you can also choose from the pictures you have sent to it.
+- Set a different picture for any other device. Only the device you set it on shows it.
+- On Windows, the popup for incoming files now includes the sender's picture.
 
-## 2.0.1 (2026-12-31, Windows and Android)
+**Fixed**
 
-- New text in "About Warp".
-- Fixed: "About" on the phone shows the right version number.
+- Device names no longer lose the lower part of letters such as "g" and "y".
 
-## 2.0.0 (2026-12-31, Windows and Android)
+## Windows 2.2.0
 
-- A guide on the website for setting up the phone for remote control, step by step with pictures.
-- Setting up the control of a phone is more reliable: Warp tries again by itself when Android does not answer the first time.
-- Security: a paired device can no longer bring foreign code into Warp with a specially made name.
-- Fixed: a mix of languages on devices that are not set to English.
-- Packed folders are cleaned up after they were sent.
+31 December 2026
 
-## 1.9.2 (2026-12-31, Windows and Android)
+**Media card**
 
-- Setting up the control of a phone works with six digits instead of a QR code.
-- Warp finds the connection to the phone faster and says what to do when it does not answer.
+- Using the media controller on your phone now brings up an animated card at the top of the PC screen, with the cover, title, artist and progress.
+- Play, pause, skip, seek, volume and mute each have their own animation, and the card takes on the colors of the cover.
+- The card never blocks a click and closes by itself after a few seconds. You can turn it off in the settings.
 
-## 1.9.1 (2026-12-31, Windows and Android)
+## Windows 2.1.1
 
-- Fixed: setting up the control of a phone got stuck at the second step on some networks.
-- Mistyped digits can simply be entered again.
-- Fixed: scroll bars in the PC panel where none were needed.
+31 December 2026
 
-## 1.9.0 (2026-12-31, Windows and Android)
+**Improved**
 
-- Control the PC on its live picture on the phone: tap, right-click, drag, scroll, zoom and type.
-- Control the phone on its live picture on the PC, with mouse and keyboard (Android 11 or newer).
-- Scroll bars in the PC panel.
+- Warp now opens with its logo animation every time it starts, including when you sign in to Windows. The panel closes again after a few seconds if you don't use it.
 
-## 1.8.0 (2026-12-31, Windows and Android)
+**Fixed**
 
-- Files of the PC on the phone: look through the folders, search, and get files or whole folders. The PC asks first, and nothing can be changed or deleted.
-- Live screen in both directions: the PC on the phone and the phone on the PC.
-- Shared clipboard: copy on one device, paste on the other.
-- Fixed: speaking to the TV with the phone.
+- The panel could close before the opening animation was visible.
 
-## 1.7.1 (2026-12-31, Android)
+## Windows 2.1.0
 
-- Fixed: Google Play Protect blocked the installation of 1.7.0. The access that caused it is gone.
+31 December 2026
 
-## 1.7.0 (2026-12-31, Android)
+**Warp pointer**
 
-- The TV remote has a trackpad, a media controller, live typing and voice input.
-- A button for Spotify.
+- While your phone is the mouse, the PC shows a glowing pointer that reacts to every gesture: a trail as it moves, sparks on a click, a green ring on a right-click, a spinning ring while dragging, arrows for scrolling and dots for typing.
+- Your usual pointer returns as soon as you stop. You can turn the Warp pointer off in the settings.
 
-## 1.6.0 (2026-12-31, Windows and Android)
+## Windows 2.0.1 · Android 2.0.1
 
-- A new order for everything: the first screen shows only your devices and the settings. Select a device to see what you can do with it.
-- Switch between mouse and media with one tap.
-- The logo intro.
-- Drop files right onto a device in the PC panel.
+31 December 2026
 
-## 1.5.0 (2026-12-31, Windows and Android)
+- Updated the About page.
+- Fixed the version number shown on the About page on Android.
 
-- Send many files at once: a tray with previews, a fan of pictures for the one who receives them, and a gallery to swipe through.
-- Media remote: see and control what is playing on the PC.
-- Warp for Android TV and Google TV, with a layout for the big screen.
-- The phone as remote of the TV.
+## Windows 2.0.0 · Android 2.0.0
 
-## 1.4.0 (2026-12-30, Windows and Android)
+31 December 2026
 
-- The Warp website.
-- A setup for Windows, with an entry in the start menu and a normal way to uninstall.
-- A friendlier look and clearer words in both apps.
+**New**
 
-## 1.3.0 for Android and 1.2.0 for Windows (2026-12-30)
+- An illustrated setup guide on the website for controlling your phone from the PC.
 
-- The phone as keyboard of the PC. It opens by itself when you click into a text field.
-- "Mouse and keyboard" has its own place on the card of the PC.
+**Improved**
 
-## 1.2.0 for Android and 1.1.0 for Windows (2026-12-30)
+- Connecting to a phone for remote control is more reliable. Warp retries automatically if Android doesn't respond the first time.
+- Temporary archives are deleted once a folder has been sent.
 
-- The phone as wireless mouse of the PC: move, click, right-click, scroll and drag.
+**Fixed**
 
-## 1.1.0 (2026-12-30, Android)
+- Security: a paired device could use a specially crafted name to run code inside Warp.
+- Some screens mixed two languages on devices not set to English.
 
-- Warp stays connected in the background and starts again with the phone.
-- A notification for every file that arrives, with buttons to accept or decline.
-- Files of devices that you always accept are saved without asking.
+## Windows 1.9.2 · Android 1.9.2
 
-## 1.0.0 (2026-12-28, Windows and Android)
+31 December 2026
 
-- The first Warp.
-- Send photos, videos, files and messages straight between your phone and your PC.
-- Pair a device once and always find it again.
-- Windows: a tab on the edge of the screen to drop files on, and a popup that fades away by itself.
-- Android: Warp in the share menu, and received files in the downloads.
-- The stream of light between the devices while files are on their way.
+- Remote control of a phone is now set up with a six-digit code instead of a QR code.
+- Warp finds the phone faster and explains what to do if it doesn't respond.
+
+## Windows 1.9.1 · Android 1.9.1
+
+31 December 2026
+
+- Fixed the remote control setup stopping at step two on some networks.
+- A mistyped code can be corrected without starting over.
+- Removed unnecessary scroll bars from the PC panel.
+
+## Windows 1.9.0 · Android 1.9.0
+
+31 December 2026
+
+**Live control in both directions**
+
+- Control your PC from its live picture on your phone. Tap, right-click, drag, scroll, zoom and type.
+- Control your phone from its live picture on your PC, using the mouse and keyboard. Requires Android 11 or newer.
+
+**Improved**
+
+- The PC panel has scroll bars wherever there is more to see.
+
+## Windows 1.8.0 · Android 1.8.0
+
+31 December 2026
+
+**New**
+
+- **PC files on your phone:** browse and search the folders on your PC, then download single files or whole folders. The PC asks for permission first, and access is read-only.
+- **Screen sharing:** watch your PC on your phone, or your phone on your PC.
+- **Shared clipboard:** copy on one device and paste on another.
+
+**Fixed**
+
+- Voice input for the TV did not pass on what you said.
+
+## Android 1.7.1
+
+31 December 2026
+
+- Fixed Google Play Protect blocking the installation of 1.7.0. The permission that triggered it has been removed.
+
+## Android 1.7.0
+
+31 December 2026
+
+- The TV remote gains a trackpad, media controls, live typing and voice input.
+- Added a Spotify shortcut to the TV remote.
+
+## Windows 1.6.0 · Android 1.6.0
+
+31 December 2026
+
+**A simpler home screen**
+
+- Warp now opens with just your devices and the settings. Choose a device to see everything you can do with it.
+
+**Improved**
+
+- Switch between mouse and media controls with a single tap.
+- Drop files directly onto a device in the PC panel.
+- Added the animated Warp logo at launch.
+
+## Windows 1.5.0 · Android 1.5.0
+
+31 December 2026
+
+**New**
+
+- **Media controller:** see what is playing on your PC and control it from your phone.
+- **TV remote:** control Android TV and Google TV from your phone.
+- **Warp for TV:** the Android app adapts to the big screen on Android TV and Google TV.
+- **Sending several files:** preview everything before you send it, and swipe through a gallery of what you receive.
+
+## Windows 1.4.0 · Android 1.4.0
+
+30 December 2026
+
+- Launched the Warp website.
+- Added an installer for Windows, with a Start menu entry and a standard uninstall option.
+- Refined the design and wording in both apps.
+
+## Windows 1.2.0 · Android 1.3.0
+
+30 December 2026
+
+- Your phone now works as a keyboard for your PC. It opens automatically when you click into a text field.
+- Mouse and keyboard have their own button on the PC's card.
+
+## Windows 1.1.0 · Android 1.2.0
+
+30 December 2026
+
+- Your phone now works as a wireless mouse for your PC. Move, click, right-click, scroll and drag.
+
+## Android 1.1.0
+
+30 December 2026
+
+- Warp stays connected in the background and starts again when the phone restarts.
+- Every incoming file sends a notification with buttons to accept or decline.
+- Files from devices you always accept are saved without asking.
+
+## Windows 1.0.0 · Android 1.0.0
+
+28 December 2026
+
+The first release of Warp.
+
+- Send photos, videos, files and messages directly between your phone and PC.
+- Pair two devices once, and they find each other on any network.
+- Follow each transfer as a stream of light between the devices.
+- **Windows:** drop files on a tab at the edge of the screen, and see arrivals in a popup that fades by itself.
+- **Android:** send from the share menu of any app, and find received files in your downloads.

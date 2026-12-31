@@ -258,7 +258,7 @@ const glow = {
 const demo = {
     ...fingerLight,
     screen: $('.cinema'), pointer: $('.pointer'), pad: $('.pad'), app: $('.pad-app'), query: $('.query'), typed: $('.pad-typing .line'),
-    x: .3, y: .74, trail: [], finger: null, films: ['mountains at night', 'mountains at noon'], film: 0, cover: $('.cover'),
+    x: .3, y: .74, trail: [], finger: null, films: ['mountains at night', 'mountains at noon'], film: 0, cover: $('.cover'), card: $('.now-card'),
 
     start() {
         this.canvas = $('canvas', this.pad);
@@ -298,6 +298,7 @@ const demo = {
         const picture = $('.scene', this.screen).cloneNode(true);
         $('defs', picture).remove(); // the colors of the first one are used
         this.cover.append(picture);
+        $('.now-cover', this.card).append(picture.cloneNode(true));
         for (const button of $$('[data-mode], [data-do]', this.app)) button.addEventListener('click', _ => {
             this.takeOver();
             if (button.dataset.mode) this.setMode(button.dataset.mode);
@@ -323,6 +324,8 @@ const demo = {
     setMode(mode) {
         this.stopTyping();
         this.app.classList.toggle('is-media', mode === 'media');
+        if (mode === 'media') this.showCard();
+        else this.card.classList.remove('shown');
         for (const button of $$('[data-mode]', this.app)) button.setAttribute('aria-pressed', button.dataset.mode === mode);
     },
 
@@ -331,6 +334,16 @@ const demo = {
         setTimeout(() => button.classList.remove('pressed'), 180);
         if (button.dataset.do === 'toggle') this.togglePlay();
         else this.showFilm();
+        this.showCard(button.dataset.do === 'skip' ? 'skip' : undefined);
+    },
+
+    // The card at the top of the PC. It leaves by itself
+    showCard(kind = this.screen.classList.contains('playing') ? 'play' : 'pause') {
+        this.card.dataset.kind = kind;
+        this.card.classList.add('shown');
+        clearTimeout(this.leaving);
+        this.leaving = setTimeout(_ => this.card.classList.remove('shown'), 2800);
+        if (!isCalm) $('.now-badge', this.card).animate([{transform: 'scale(.7)'}, {transform: 'scale(1.150)', offset: .5}, {transform: 'none'}], 380);
     },
 
     togglePlay() {
@@ -340,7 +353,7 @@ const demo = {
     // There are two of them
     showFilm() {
         for (const element of [this.screen, this.cover]) element.classList.toggle('night', this.film === 0);
-        $('.film-title').textContent = this.films[this.film].replace('m', 'M');
+        for (const title of [$('.film-title'), $('b', this.card)]) title.textContent = this.films[this.film].replace('m', 'M');
         this.film = 1 - this.film;
     },
 
@@ -642,6 +655,15 @@ if (/Android/.test(navigator.userAgent)) {
     $('.hero [data-for=windows]').classList.add('quiet');
     $('.hero [data-for=android]').classList.remove('quiet');
 }
+
+// A picture for the phone
+for (const button of $$('[data-face]')) button.addEventListener('click', _ => {
+    for (const other of $$('[data-face]')) other.setAttribute('aria-pressed', other === button);
+    for (const image of $$('.face-page img')) {
+        image.src = `images/faces/${button.dataset.face}.svg`;
+        if (!isCalm && !image.matches('.face-glow')) image.animate([{opacity: 0, transform: 'scale(.6) rotate(-8deg)'}, {opacity: 1, transform: 'scale(1.070) rotate(1deg)', offset: .6}, {transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.2, .8, .3, 1)'});
+    }
+});
 
 openLink();
 demo.start();
