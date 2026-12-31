@@ -217,7 +217,8 @@ section, footer { position: relative; }
 .bar i { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fff; transform-origin: 0 0; transform: scaleX(.08); animation: film 40s linear infinite paused; }
 .playing .bar i { animation-play-state: running; }
 @keyframes film { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
-.pointer { position: absolute; left: 0; top: 0; width: 5.500cqw; height: 5.500cqw; will-change: transform; }
+.pointer { position: absolute; left: -.900cqw; top: -.720cqw; width: 6.500cqw; height: 6.500cqw; overflow: visible; will-change: transform; }
+.effects { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .pad-app { display: flex; flex-direction: column; gap: 3cqw; padding: 5cqw 4cqw 4cqw; background: var(--navy); font-size: 5.400cqw; }
 .pad-head { text-align: center; }

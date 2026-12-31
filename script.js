@@ -163,6 +163,97 @@ const fingerLight = {
     }
 };
 
+/* What the pointer of the PC shows while a phone is the mouse: two threads behind it, sparks for a click, dots for typing */
+const glow = {
+    canvas: $('.effects'), path: [], clicks: [],
+
+    move(x, y) {
+        this.path.push([x, y, performance.now()]);
+        this.wake();
+    },
+
+    click(x, y) {
+        this.clicks.push([x, y, performance.now()]);
+        this.wake();
+    },
+
+    wake() {
+        if (!isCalm) this.frame ||= requestAnimationFrame(now => this.draw(now));
+    },
+
+    draw(now) {
+        const [context, width] = fit(this.canvas), unit = width / 100, [x, y] = [demo.x * width, demo.y * this.canvas.clientHeight];
+        this.path = this.path.filter(([, , time]) => now - time < 260);
+        this.clicks = this.clicks.filter(([, , time]) => now - time < 480);
+        this.drawTrail(context, unit, now);
+        for (const [left, top, time] of this.clicks) this.drawClick(context, unit, left, top, clamp((now - time) / 480));
+        if (demo.isTyping) this.drawTyping(context, unit, x + 5 * unit, y + 4.6 * unit, now);
+        this.frame = null;
+        if (this.path.length || this.clicks.length || demo.isTyping) this.wake();
+    },
+
+    drawTrail(context, unit, now) {
+        const points = this.path.slice().reverse(), longest = 26 * unit;
+        for (const [color, turn] of [['255, 194, 51', Math.PI], ['255, 122, 88', 0]]) {
+            const lines = [];
+            let way = 0, last = null;
+            for (let i = 1; i < points.length && way < longest; i++) {
+                const [[fromX, fromY], [toX, toY, time]] = [points[i - 1], points[i]], distance = Math.hypot(toX - fromX, toY - fromY);
+                const count = Math.max(1, Math.round(distance / unit));
+                for (let step = 1; step <= count && distance; step++) {
+                    const at = way + distance * step / count, rest = clamp((1 - at / longest) * (1 - (now - time) / 260));
+                    const swing = unit * Math.min(1, at / unit / 4) * rest * Math.sin(at / unit / 1.9 - now / 77 + turn);
+                    const next = [1.6 * unit + fromX + (toX - fromX) * step / count - (toY - fromY) / distance * swing, 2.6 * unit + fromY + (toY - fromY) * step / count + (toX - fromX) / distance * swing];
+                    if (last) {
+                        const line = new Path2D();
+                        line.moveTo(...last);
+                        line.lineTo(...next);
+                        lines.push([line, rest]);
+                    }
+                    last = next;
+                }
+                way += distance;
+            }
+            context.lineCap = 'butt'; // so that the parts of the dark edge do not lie on top of each other
+            for (const [line, rest] of lines) this.stroke(context, line, `rgba(17, 23, 41, ${.35 * rest})`, unit * (.3 + 1.1 * rest));
+            context.lineCap = 'round';
+            for (const [line, rest] of lines) this.stroke(context, line, `rgba(${color}, ${.3 + .7 * rest})`, unit * (.16 + .6 * rest));
+        }
+    },
+
+    drawClick(context, unit, x, y, part) {
+        const grown = 1 - (1 - part) ** 3, radius = unit * (1 + 4.6 * grown), ring = new Path2D(), sparks = new Path2D();
+        ring.arc(x, y, radius, 0, 7);
+        for (let i = 0; i < 7; i++) {
+            const angle = 2 * Math.PI * i / 7 + .35, from = radius + unit * (.8 + grown), to = from + unit * (.2 + 1.1 * (1 - grown));
+            sparks.moveTo(x + from * Math.cos(angle), y + from * Math.sin(angle));
+            sparks.lineTo(x + to * Math.cos(angle), y + to * Math.sin(angle));
+        }
+        for (const [path, color, thick] of [[ring, '255, 122, 88', .25 + .75 * (1 - grown)], [sparks, '255, 194, 51', .5]]) {
+            this.stroke(context, path, `rgba(17, 23, 41, ${.4 * (1 - part)})`, unit * (thick + .5));
+            this.stroke(context, path, `rgba(${color}, ${1 - part})`, unit * thick);
+        }
+    },
+
+    stroke(context, path, color, thick) {
+        [context.strokeStyle, context.lineWidth] = [color, thick];
+        context.stroke(path);
+    },
+
+    drawTyping(context, unit, x, y, now) {
+        context.fillStyle = 'rgba(17, 23, 41, .88)';
+        context.beginPath();
+        context.roundRect(x, y, 8 * unit, 4 * unit, 2 * unit);
+        context.fill();
+        for (const [i, color] of ['#ff7a58', '#ff9e46', '#ffc233'].entries()) {
+            context.fillStyle = color;
+            context.beginPath();
+            context.arc(x + (2.2 + 1.8 * i) * unit, y + unit * (2.2 - .7 * Math.max(0, Math.sin(now / 91 - i * .9))), .55 * unit, 0, 7);
+            context.fill();
+        }
+    }
+};
+
 /* The touchpad to try. It plays by itself until somebody uses it */
 const demo = {
     ...fingerLight,
@@ -223,7 +314,9 @@ const demo = {
 
     move(x, y) {
         [this.x, this.y] = [clamp(x, 0, .985), clamp(y, 0, .97)];
-        this.pointer.style.transform = `translate(${this.x * this.screen.clientWidth}px, ${this.y * this.screen.clientHeight}px)`;
+        const at = [this.x * this.screen.clientWidth, this.y * this.screen.clientHeight];
+        this.pointer.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
+        glow.move(...at);
     },
 
     // Mouse or media, like in the app
@@ -259,6 +352,7 @@ const demo = {
 
     async click() {
         if (this.finger) this.trail.push([...this.finger, performance.now(), true]);
+        glow.click(this.x * this.screen.clientWidth, this.y * this.screen.clientHeight);
         const [play, search, left] = [$('.play', this.screen), $('.search', this.screen), $('.pad-keys i')];
         left.classList.add('pressed');
         setTimeout(() => left.classList.remove('pressed'), 180);
@@ -273,6 +367,7 @@ const demo = {
     async type() {
         if (this.isTyping) return;
         const token = this.isTyping = {}, text = this.films[this.film];
+        glow.wake();
         $('.search').classList.add('on');
         this.app.classList.add('typing');
         this.query.textContent = this.typed.textContent = '';
