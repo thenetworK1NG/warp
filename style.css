@@ -404,6 +404,7 @@ footer { padding: 30px 0 40px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
 .foot-link { font-size: 15px; color: var(--muted); }
 .foot-link:hover { color: #fff; }
+.disclaimer { flex-basis: 100%; padding-top: 18px; border-top: 1.500px solid var(--line); font-size: 14px; color: var(--muted); }
 .made-by { font-size: 15px; color: var(--muted); }
 .made-by b { position: relative; color: #e8ecf8; }
 .made-by svg { position: absolute; left: -7px; top: -9px; width: 14px; height: 14px; color: var(--glow); transform: rotate(-18deg); }
