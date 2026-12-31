@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Warp guide: set up your phone for remote control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Set up your Android phone once, step by step, so that you can control it from your PC with Warp. Takes about two minutes.">
+    <meta name="theme-color" content="#111729">
+    <meta property="og:title" content="Set up your phone for remote control">
+    <meta property="og:description" content="Five steps, about two minutes, only once. Then your PC controls your phone.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://thenetwork1ng.github.io/warp/guide.html">
+    <meta property="og:image" content="https://thenetwork1ng.github.io/warp/images/preview.png">
+    <link rel="icon" href="images/icon-96.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<svg hidden>
+    <symbol id="logo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4 6v8.500a4 4 0 0 0 8 0V11v3.500a4 4 0 0 0 8 0V6"/><circle fill="currentColor" cx="4" cy="5.200" r="3"/><circle fill="currentColor" cx="20" cy="5.200" r="3"/></symbol>
+    <symbol id="crown" viewBox="0 0 24 24"><path fill="currentColor" d="M2.200 6.600 7.400 11 12 3.600l4.600 7.400 5.200-4.400-2 13.400H4.200z"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M12 16.500V20M8.500 20h7"/></g></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.300h2"/></g></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="m14.500 5.500-6.500 6.500 6.500 6.500"/></symbol>
+</svg>
+
+<header class="top">
+    <a class="brand" href="./"><svg><use href="#logo"/></svg>Warp</a>
+    <nav aria-label="Page">
+        <a href="#steps">Steps</a>
+        <a href="#next-time">Next time</a>
+        <a href="#stuck">If it gets stuck</a>
+    </nav>
+    <a class="button small" href="./#download">Download</a>
+</header>
+
+<main>
+    <section class="dark guide-start">
+        <div class="wrap">
+            <h1>Set up your phone for remote control.</h1>
+            <p class="lead">Five steps, about two minutes, and only once. After that you click, scroll and type on your phone from the PC.</p>
+            <ul class="needs">
+                <li>Android 11 or newer</li>
+                <li>Phone and PC on the same Wi-Fi</li>
+                <li><a href="./#download">Warp 2.0</a> on both, and the two paired</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="steps" class="light">
+        <ol class="wrap guide">
+            <li>
+                <div class="step-text">
+                    <span class="where"><svg><use href="#phone"/></svg>On the phone</span>
+                    <h2>Turn on “Developer options”</h2>
+                    <p>Open <b>Settings</b>, then <b>About phone</b>, and tap <b>Build number</b> seven times. Your phone may ask for its PIN.</p>
+                    <p class="hint"><b>Samsung:</b> Settings, About phone, Software information, Build number.<br><b>Xiaomi:</b> Settings, About phone, then tap the OS version instead.</p>
+                </div>
+                <div class="handset set" role="img" aria-label="Settings, About phone: the row Build number is marked, below it the message You are now a developer"><div class="set-display" aria-hidden="true"><div class="set-head"><svg><use href="#back"/></svg>About phone</div><div class="set-row "><div><b>Device name</b><span>My phone</span></div></div><div class="set-row "><div><b>Android version</b><span>15</span></div></div><div class="set-row hit"><div><b>Build number</b><span>Tap this seven times</span></div></div><div class="set-toast">You are now a developer!</div></div></div>
+            </li>
+            <li>
+                <div class="step-text">
+                    <span class="where"><svg><use href="#pc"/></svg>On the PC</span>
+                    <h2>Click “Control”</h2>
+                    <p>Open Warp, click your phone, then <b>Phone screen</b>. Your phone asks whether it may show its screen. Allow the entire screen.</p>
+                    <p>As soon as you see your phone, click <b>Control</b> below the picture. The first time, Warp loads a small tool from Google (8 MB).</p>
+                </div>
+                <div class="handset shot card-shot"><img src="images/pc-live.webp" width="600" height="1236" alt="Warp on the PC with the live screen of the phone and the Control button below it" loading="lazy"></div>
+            </li>
+            <li>
+                <div class="step-text">
+                    <span class="where"><svg><use href="#phone"/></svg>On the phone</span>
+                    <h2>Turn on “Wireless debugging”</h2>
+                    <p>Open <b>Settings</b>, then <b>System</b>, then <b>Developer options</b>. Scroll down to <b>Wireless debugging</b> and switch it on. When your phone asks about this Wi-Fi, tick “Always allow” and tap Allow.</p>
+                    <p class="hint"><b>Samsung:</b> Developer options are at the very bottom of the Settings.<br><b>Xiaomi:</b> they are under “Additional settings”.</p>
+                </div>
+                <div class="handset set" role="img" aria-label="Developer options: the switch at Wireless debugging is on and marked"><div class="set-display" aria-hidden="true"><div class="set-head"><svg><use href="#back"/></svg>Developer options</div><div class="set-row "><div><b>Stay awake</b></div><i class="set-switch"></i></div><div class="set-row "><div><b>USB debugging</b></div><i class="set-switch"></i></div><div class="set-row hit"><div><b>Wireless debugging</b><span>Debug mode when Wi-Fi is connected</span></div><i class="set-switch on"></i></div></div></div>
+            </li>
+            <li>
+                <div class="step-text">
+                    <span class="where"><svg><use href="#phone"/></svg>On the phone</span>
+                    <h2>Open the pairing code</h2>
+                    <p>Tap the <b>words</b> “Wireless debugging”, not the switch. A page opens. There, tap <b>Pair device with pairing code</b>.</p>
+                    <p>Your phone now shows six digits. Leave this window open.</p>
+                </div>
+                <div class="two"><div class="handset set" role="img" aria-label="Wireless debugging: the row Pair device with pairing code is marked"><div class="set-display" aria-hidden="true"><div class="set-head"><svg><use href="#back"/></svg>Wireless debugging</div><div class="set-row "><div><b>Use wireless debugging</b></div><i class="set-switch on"></i></div><div class="set-row "><div><b>IP address &amp; Port</b><span>192.168.1.23:41805</span></div></div><div class="set-row off"><div><b>Pair device with QR code</b><span>Not this one</span></div></div><div class="set-row hit"><div><b>Pair device with pairing code</b><span>Pair new devices using six digit code</span></div></div></div></div><div class="handset set" role="img" aria-label="The window Pair with device shows a Wi-Fi pairing code with six digits"><div class="set-display" aria-hidden="true"><div class="set-head"><svg><use href="#back"/></svg>Wireless debugging</div><div class="set-window"><b>Pair with device</b><span>Wi-Fi pairing code</span><strong>482913</strong><span>IP address &amp; Port</span><em>192.168.1.23:<u>37123</u></em></div></div></div></div>
+            </li>
+            <li>
+                <div class="step-text">
+                    <span class="where"><svg><use href="#pc"/></svg>On the PC</span>
+                    <h2>Type in the six digits</h2>
+                    <p>Type them into Warp on the PC. After a few seconds, “Control” lights up and your mouse works on the phone.</p>
+                    <p>That was it. You only pair once.</p>
+                </div>
+                <div class="handset shot card-shot"><img src="images/pc-digits.webp" width="460" height="540" alt="Warp on the PC: two steps have a check mark, at the third there is a field for six digits" loading="lazy"></div>
+            </li>
+        </ol>
+        <p class="wrap note names">The phone pictures are drawn. On your phone the names and colors can be a little different.</p>
+    </section>
+
+    <section id="next-time" class="dark after">
+        <div class="wrap">
+            <h2>Next time it is one click.</h2>
+            <div class="features">
+                <div><h3>Every day</h3><p>Open the phone screen in Warp and click “Control”. No digits any more.</p></div>
+                <div><h3>After a restart</h3><p>Your phone switches “Wireless debugging” off when it restarts or joins another Wi-Fi. Switch it on again, the pairing stays.</p></div>
+                <div><h3>Get there faster</h3><p>In the Developer options, open “Quick settings developer tiles” and turn on “Wireless debugging”. Then it is a button next to the one for Wi-Fi.</p></div>
+                <div><h3>When you are done</h3><p>Switch “Wireless debugging” off. Only PCs you paired can get in, but some banking apps do not open while it is on.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stuck" class="dark questions">
+        <div class="wrap">
+            <h2>If it gets stuck</h2>
+            <div class="list">
+                <details><summary>Warp stays at “Turn on Wireless debugging”</summary><p>Give it ten seconds. If nothing happens, switch “Wireless debugging” off and on again on the phone. That solves it most of the time.</p></details>
+                <details><summary>The six digits do not work</summary><p>They change every time you open the window. Look at the ones that are on the phone right now and type them in again. The window has to stay open until Warp is done.</p></details>
+                <details><summary>Warp asks for the number behind the colon</summary><p>It is the last part of “IP address &amp; Port”: at 192.168.1.23:<b>37123</b> you type in 37123. While you type in the six digits, take it from the same window as the digits. The page behind it shows a different number.</p></details>
+                <details><summary>I scanned the QR code and my Wi-Fi was gone</summary><p>The camera takes this code for a Wi-Fi login. Connect to your own Wi-Fi again and use “Pair device with pairing code” instead.</p></details>
+                <details><summary>“Wireless debugging” cannot be switched on</summary><p>Your phone has to be connected to a Wi-Fi, mobile data is not enough. Guest networks and those at work often keep devices apart, so use your own Wi-Fi.</p></details>
+                <details><summary>I see the phone, but my clicks do nothing</summary><p>Some phones, for example from Xiaomi, have one more switch in the Developer options: “USB debugging (Security settings)”. Turn it on as well.</p></details>
+                <details><summary>How do I remove a PC again?</summary><p>On the phone, tap the words “Wireless debugging”. Your PC is under “Paired devices”. Tap it and choose “Forget”.</p></details>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="dark">
+    <div class="wrap">
+        <a class="brand" href="./"><svg><use href="#logo"/></svg>Warp</a>
+        <span class="made-by">made by networ<b>KING<svg aria-hidden="true"><use href="#crown"/></svg></b></span>
+    </div>
+</footer>
+</body>
+</html>
