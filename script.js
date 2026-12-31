@@ -126,8 +126,46 @@ const flight = {
     }
 };
 
+/* The light under the finger */
+const fingerLight = {
+    touch(x, y) {
+        this.finger = [x, y];
+        this.trail.push([x, y, performance.now()]);
+    },
+
+    draw() {
+        const now = performance.now(), life = 420;
+        this.trail = this.trail.filter(([, , time]) => now - time < life);
+        if (!this.trail.length && !this.finger && this.isClean) return;
+        const [context] = fit(this.canvas);
+        this.isClean = !this.trail.length && !this.finger;
+        let before = null;
+        for (const [x, y, time, isTap] of this.trail) {
+            const rest = 1 - (now - time) / life;
+            context.strokeStyle = `rgba(255, 122, 88, ${rest * .8})`;
+            context.lineWidth = isTap ? 3 * rest : 9 * rest;
+            context.beginPath();
+            if (isTap) context.arc(x, y, 12 + 34 * (1 - rest * rest), 0, 7);
+            else if (before) {
+                context.moveTo(...before);
+                context.lineTo(x, y);
+            }
+            context.stroke();
+            if (!isTap) before = [x, y];
+        }
+        if (!this.finger) return;
+        const [x, y] = this.finger, light = context.createRadialGradient(x, y, 0, x, y, 40);
+        light.addColorStop(0, 'rgba(255, 170, 130, .85)');
+        light.addColorStop(.35, 'rgba(255, 107, 69, .3)');
+        light.addColorStop(1, 'rgba(255, 107, 69, 0)');
+        context.fillStyle = light;
+        context.fillRect(x - 40, y - 40, 80, 80);
+    }
+};
+
 /* The touchpad to try. It plays by itself until somebody uses it */
 const demo = {
+    ...fingerLight,
     screen: $('.cinema'), pointer: $('.pointer'), pad: $('.pad'), app: $('.pad-app'), query: $('.query'), typed: $('.pad-typing .line'),
     x: .3, y: .74, trail: [], finger: null, films: ['mountains at night', 'mountains at noon'], film: 0, cover: $('.cover'),
 
@@ -211,11 +249,6 @@ const demo = {
         for (const element of [this.screen, this.cover]) element.classList.toggle('night', this.film === 0);
         $('.film-title').textContent = this.films[this.film].replace('m', 'M');
         this.film = 1 - this.film;
-    },
-
-    touch(x, y) {
-        this.finger = [x, y];
-        this.trail.push([x, y, performance.now()]);
     },
 
     isOver(element) {
@@ -307,35 +340,181 @@ const demo = {
             if (this.isBusy()) return;
             act();
         }
+    }
+};
+
+/* The TV to try: swipes move from film to film */
+const sofa = {
+    ...fingerLight, isBusy: demo.isBusy,
+    screen: $('.tv-home'), app: $('.sofa .pad-app'), pad: $('.sofa .pad'), film: $('.tv-film'), find: $('.tv-find'), speech: $('.speak-now'),
+    trail: [], finger: null, at: 0,
+
+    lands: {
+        hills: ['M0 58q30-18 62-4t60-6 38 2v40H0z', 'M0 74q38-16 80-4t80-6v26H0z'],
+        mountains: ['m0 62 24-20 18 13 24-27 26 26 19-14 24 19 25-15v46H0z', 'm0 76 30-17 26 14 32-20 34 21 38-13v29H0z'],
+        sea: ['M0 56h160v34H0z', 'M0 70q20-6 40 0t40 0 40 0 40 0v20H0z'],
+        city: ['M0 60h12V44h14v10h10V36h16v20h10V42h12v16h12V32h14v24h10V46h14v12h12V40h12v18h12v32H0z', 'M0 74h18V62h16v10h20V58h14v16h24V64h18v8h16V60h18v14h16v16H0z']
     },
 
-    draw() {
-        const now = performance.now(), life = 420;
-        this.trail = this.trail.filter(([, , time]) => now - time < life);
-        if (!this.trail.length && !this.finger && this.isClean) return;
-        const [context] = fit(this.canvas);
-        this.isClean = !this.trail.length && !this.finger;
-        let before = null;
-        for (const [x, y, time, isTap] of this.trail) {
-            const rest = 1 - (now - time) / life;
-            context.strokeStyle = `rgba(255, 122, 88, ${rest * .8})`;
-            context.lineWidth = isTap ? 3 * rest : 9 * rest;
-            context.beginPath();
-            if (isTap) context.arc(x, y, 12 + 34 * (1 - rest * rest), 0, 7);
-            else if (before) {
-                context.moveTo(...before);
-                context.lineTo(x, y);
-            }
-            context.stroke();
-            if (!isTap) before = [x, y];
+    // Name, land, sky from top to bottom, sun with its place and size, far and near land
+    films: [
+        ['Mountains at noon', 'mountains', '#ff9f6e', '#ffe2a8', '#fff6d8', 112, 26, 11, '#5e8f4e', '#2b5a36'],
+        ['Night in the city', 'city', '#1a1f55', '#7a4fa0', '#ffe9b8', 40, 22, 8, '#3a2f74', '#17133d'],
+        ['Quiet harbour', 'sea', '#7fd0d8', '#fff0c8', '#fffbe8', 80, 44, 13, '#2c8c9c', '#175c74'],
+        ['The long way home', 'hills', '#e8615a', '#ffc36b', '#ffeebc', 60, 46, 14, '#a23c50', '#54203f'],
+        ['Desert wind', 'hills', '#58a8d8', '#ffe0b0', '#fff7da', 126, 22, 9, '#e6a05a', '#b8632f'],
+        ['First snow', 'mountains', '#8fa9dc', '#f2f5ff', '#ffffff', 34, 24, 9, '#b9c8ec', '#5c74ad'],
+        ['Stars over the sea', 'sea', '#0b1238', '#3d5aa8', '#e8efff', 118, 24, 9, '#1d3573', '#0d1c48'],
+        ['Rush hour', 'city', '#ffb457', '#ffe9c4', '#ff7a58', 84, 34, 14, '#c2553f', '#5c2433']
+    ],
+
+    start() {
+        this.canvas = $('canvas', this.pad);
+        $('.tiles', this.screen).innerHTML = this.films.map(([, land, top, bottom, sun, x, y, size, far, near], i) =>
+            `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky${i}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset=".8" stop-color="${bottom}"/></linearGradient></defs>`
+            + `<path fill="url(#sky${i})" d="M0 0h160v90H0z"/><circle cx="${x}" cy="${y}" r="${size}" fill="${sun}"/><path fill="${far}" d="${this.lands[land][0]}"/><path fill="${near}" d="${this.lands[land][1]}"/></svg>`).join('');
+        this.tiles = $$('.tiles svg', this.screen);
+        this.select(0);
+        let last = null, rest = [0, 0], way = 0, began = 0, hasMoved = false;
+        this.pad.addEventListener('pointerdown', e => {
+            this.takeOver();
+            this.pad.setPointerCapture(e.pointerId);
+            [last, rest, way, began, hasMoved] = [[e.clientX, e.clientY], [0, 0], 0, Date.now(), false];
+        });
+        this.pad.addEventListener('pointermove', e => {
+            if (!last) return;
+            this.takeOver();
+            const [dx, dy] = [e.clientX - last[0], e.clientY - last[1]], box = this.pad.getBoundingClientRect(), step = hasMoved ? 44 : 22;
+            last = [e.clientX, e.clientY];
+            way += Math.hypot(dx, dy);
+            rest = [rest[0] + dx, rest[1] + dy];
+            this.touch(e.clientX - box.left, e.clientY - box.top);
+            const isAcross = Math.abs(rest[0]) > Math.abs(rest[1]), length = isAcross ? rest[0] : rest[1];
+            if (Math.abs(length) < step) return;
+            this.go(isAcross ? Math.sign(length) : 0, isAcross ? 0 : Math.sign(length));
+            [rest, hasMoved] = [[0, 0], true];
+        });
+        this.pad.addEventListener('pointerup', _ => {
+            if (last && way < 9 && Date.now() - began < 500) this.open();
+            last = this.finger = null;
+        });
+        this.pad.addEventListener('pointercancel', _ => last = this.finger = null);
+        this.pad.addEventListener('keydown', e => {
+            const way = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key], act = {Enter: 'open', Backspace: 'close'}[e.key];
+            if (!way && !act) return;
+            e.preventDefault();
+            this.takeOver();
+            if (way) this.go(...way);
+            else this[act]();
+        });
+        for (const button of $$('[data-tv]', this.app)) button.addEventListener('click', _ => {
+            this.takeOver();
+            this.press(button.dataset.tv);
+        });
+        if (!isCalm) this.play();
+    },
+
+    takeOver() {
+        this.used = Date.now();
+        this.pad.classList.add('used');
+        this.hush();
+    },
+
+    select(at) {
+        this.at = at;
+        this.tiles.forEach((tile, i) => tile.classList.toggle('on', i === at));
+        $('.tv-name', this.screen).textContent = this.films[at][0];
+    },
+
+    go(x, y) {
+        if (this.film.classList.contains('on')) return;
+        const column = clamp(this.at % 4 + x, 0, 3), row = clamp((this.at >> 2) + y, 0, 1);
+        this.select(row * 4 + column);
+    },
+
+    // The film grows out of its tile
+    open() {
+        if (this.finger) this.trail.push([...this.finger, performance.now(), true]);
+        if (this.film.classList.contains('on')) return;
+        const tile = this.tiles[this.at];
+        tile.classList.add('pressed');
+        setTimeout(() => tile.classList.remove('pressed'), 180);
+        this.film.style.transformOrigin = `${6 + this.at % 4 * 29}% ${this.at < 4 ? 40 : 92}%`;
+        $('.tv-picture', this.film).replaceChildren(tile.cloneNode(true));
+        $('b', this.film).textContent = this.films[this.at][0];
+        this.film.classList.add('on');
+    },
+
+    close() {
+        this.film.classList.remove('on');
+    },
+
+    press(key) {
+        const button = $(`[data-tv=${key}]`, this.app);
+        button.classList.add('pressed');
+        setTimeout(() => button.classList.remove('pressed'), 180);
+        if (key === 'speak') return this.speak();
+        this.close();
+        if (key === 'home') this.select(0);
+    },
+
+    // Another film than the one that is selected
+    async speak() {
+        const token = this.isListening = {}, next = (this.at + 3) % this.films.length, heard = $('span', this.speech), found = $('span', this.find);
+        heard.textContent = found.textContent = '';
+        this.close();
+        this.speech.classList.add('on');
+        this.find.classList.add('on');
+        await sleep(900);
+        for (const word of this.films[next][0].split(' ')) {
+            if (this.isListening !== token) return;
+            heard.textContent = found.textContent = `${found.textContent} ${word}`.trim();
+            await sleep(330);
         }
-        if (!this.finger) return;
-        const [x, y] = this.finger, light = context.createRadialGradient(x, y, 0, x, y, 40);
-        light.addColorStop(0, 'rgba(255, 170, 130, .85)');
-        light.addColorStop(.35, 'rgba(255, 107, 69, .3)');
-        light.addColorStop(1, 'rgba(255, 107, 69, 0)');
-        context.fillStyle = light;
-        context.fillRect(x - 40, y - 40, 80, 80);
+        await sleep(600);
+        if (this.isListening !== token) return;
+        this.hush();
+        this.select(next);
+        this.open();
+    },
+
+    hush() {
+        this.isListening = null;
+        this.speech.classList.remove('on');
+        this.find.classList.remove('on');
+        $('span', this.find).textContent = '';
+    },
+
+    async swipe(x, y) {
+        const {width, height} = this.pad.getBoundingClientRect(), begin = performance.now();
+        for (let t = 0, hasMoved = false; t < 1;) {
+            await new Promise(requestAnimationFrame);
+            if (this.isBusy()) return;
+            t = clamp((performance.now() - begin) / 420);
+            this.touch(width * (.5 + x * .32 * (ease(t) * 2 - 1)), height * (.45 + y * .22 * (ease(t) * 2 - 1)));
+            if (t < .45 || hasMoved) continue;
+            this.go(x, y);
+            hasMoved = true;
+        }
+        this.finger = null;
+    },
+
+    async play() {
+        const tap = () => { this.trail.push([this.pad.clientWidth / 2, this.pad.clientHeight * .45, performance.now(), true]); this.open(); };
+        const steps = [[900, () => this.swipe(1, 0)], [450, () => this.swipe(1, 0)], [450, () => this.swipe(0, 1)], [700, tap], [2300, () => this.press('back')], [1100, () => this.press('speak')], [5600, () => this.press('home')]];
+        for (let i = 0; ; i = (i + 1) % steps.length) {
+            await sleep(steps[i][0]);
+            while (this.isBusy()) {
+                if (Date.now() - (this.used || 0) >= 9000) this.finger = null;
+                await sleep(500);
+                i = 0;
+            }
+            if (i === 0) {
+                this.close();
+                if (this.at) this.select(0);
+            }
+            await steps[i][1]();
+        }
     }
 };
 
@@ -371,6 +550,7 @@ if (/Android/.test(navigator.userAgent)) {
 
 openLink();
 demo.start();
+sofa.start();
 thread.measure();
 addEventListener('resize', _ => thread.measure());
 addEventListener('load', _ => thread.measure());
@@ -381,6 +561,7 @@ function frame(time) {
     thread.draw(time);
     flight.draw(time);
     demo.draw();
+    sofa.draw();
     if (!isCalm) requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
